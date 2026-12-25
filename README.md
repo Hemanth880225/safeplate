@@ -2,7 +2,7 @@
 
 Food ordering through an AI assistant, over MCP. Built for India AI Open, Round 2 (Twiggy Genie).
 
-**Status:** login, commerce API, safety rules and MCP server work locally. No web app yet.
+**Status:** login, commerce API, MCP server and the Genie agent work in tests. No web app yet; Genie not yet tried with a real LLM.
 
 ## Run it (Windows, PowerShell)
 
@@ -50,3 +50,7 @@ Address: `http://127.0.0.1:8000/mcp` (Streamable HTTP). Send `Authorization: Bea
 Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`, plus `update_cart_item` to change or remove a dish.
 
 To try it by hand: `npx @modelcontextprotocol/inspector`, choose Streamable HTTP, enter the address and the header.
+
+## Genie
+
+`POST /api/chat` with `{"message": "..."}` and your token. The reply is a stream of events (tool steps, preview, reply). Needs `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in `.env`.

@@ -15,6 +15,7 @@ from starlette.routing import Route
 from .commerce_routes import router as commerce_router
 from .db import Base, engine
 from .deps import CurrentUser, SessionDep
+from .genie.routes import router as genie_router
 from .mcp_server import mcp_endpoint
 from .models import User
 from .schemas import LoginRequest, ProfileData, ProfileResponse, SignupRequest, TokenResponse
@@ -32,6 +33,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="SafePlate", lifespan=lifespan)
 app.include_router(commerce_router)
+app.include_router(genie_router)
 app.router.routes.append(Route("/mcp", endpoint=mcp_endpoint))
 
 
