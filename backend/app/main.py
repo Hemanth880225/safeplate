@@ -6,15 +6,18 @@ Run from the backend folder:  uvicorn app.main:app --reload
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
+from .commerce_routes import router as commerce_router
 from .db import Base, engine
 from .deps import CurrentUser, SessionDep
 from .models import User
 from .schemas import LoginRequest, ProfileData, ProfileResponse, SignupRequest, TokenResponse
 from .security import create_token, hash_password, password_matches
+from .services.errors import OrderError
 from .users import apply_profile, create_user
 
 
@@ -25,6 +28,12 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="SafePlate", lifespan=lifespan)
+app.include_router(commerce_router)
+
+
+@app.exception_handler(OrderError)
+def order_error(_request: Request, error: OrderError) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=error.status)
 
 
 @app.get("/api/health")

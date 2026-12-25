@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator, EmailStr, Field, field_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, field_validator
 
 # City centres, used when a user gives no exact location.
 CITIES = {
@@ -61,7 +61,18 @@ def clean_city(value: str) -> str:
 Diet = Annotated[Literal["veg", "jain", "eggetarian", "nonveg"], BeforeValidator(clean_diet)]
 
 
+PROFILE_EXAMPLE = {
+    "diet": "veg",
+    "allergens": ["peanut"],
+    "city": "Pune",
+    "address": "FC Road",
+    "budget": 500,
+}
+
+
 class ProfileData(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [PROFILE_EXAMPLE]})
+
     diet: Diet
     allergens: list[str] = Field(default_factory=list)
     city: str
@@ -75,6 +86,14 @@ class ProfileData(BaseModel):
 
 
 class SignupRequest(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {"email": "me@example.com", "password": "test-password-123", "profile": PROFILE_EXAMPLE}
+            ]
+        }
+    )
+
     email: EmailStr
     password: str = Field(min_length=8)
     profile: ProfileData
@@ -88,6 +107,10 @@ class SignupRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"email": "me@example.com", "password": "test-password-123"}]}
+    )
+
     email: str
     password: str
 

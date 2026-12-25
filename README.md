@@ -2,7 +2,7 @@
 
 Food ordering through an AI assistant, over MCP. Built for India AI Open, Round 2 (Twiggy Genie).
 
-**Status:** database, sign-up, login, profile and test token work. No ordering yet.
+**Status:** login, food search, cart, orders, order status and safety rules work locally. No MCP server or web app yet.
 
 ## Run it (Windows, PowerShell)
 
