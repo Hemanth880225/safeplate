@@ -1,0 +1,18 @@
+# secrets: real keys live only in .env
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# node
+node_modules/
+dist/
+
+# local database
+*.db
+
+# downloaded archive (the extracted files are kept)
+data/*.zip
