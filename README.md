@@ -54,3 +54,8 @@ To try it by hand: `npx @modelcontextprotocol/inspector`, choose Streamable HTTP
 ## Genie
 
 `POST /api/chat` with `{"message": "..."}` and your token. The reply is a stream of events (tool steps, preview, reply). Needs `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in `.env`.
+
+## Web app
+
+`run.bat` builds the pages and serves them at http://127.0.0.1:8000/.
+By hand: `cd frontend`, `npm ci`, `npm run build`, then start the backend.

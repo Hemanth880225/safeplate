@@ -4,10 +4,12 @@ Run from the backend folder:  uvicorn app.main:app --reload
 """
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from starlette.routing import Route
@@ -88,3 +90,9 @@ def eval_token(body: ProfileData, session: SessionDep) -> TokenResponse:
     """Required by the competition: a fresh test user with the given profile. No login."""
     user = create_user(session, f"eval-{uuid4().hex}@eval.invalid", None, body)
     return TokenResponse(token=create_token(user.id))
+
+
+# The web pages, once built with "npm run build". Keep this last: "/" matches everything.
+WEB = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if WEB.is_dir():
+    app.mount("/", StaticFiles(directory=WEB, html=True))

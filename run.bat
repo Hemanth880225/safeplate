@@ -10,16 +10,27 @@ if not exist ".venv\Scripts\python.exe" (
 echo Checking packages...
 ".venv\Scripts\python.exe" -m pip install -q --disable-pip-version-check -r backend\requirements.txt || goto :failed
 
+where npm >nul 2>nul
+if errorlevel 1 (
+    echo Node.js is not installed, so the web pages are not built. The API still works.
+) else (
+    echo Building the web pages...
+    pushd frontend
+    if not exist node_modules call npm ci || goto :failed
+    call npm run build || goto :failed
+    popd
+)
+
 cd backend
 echo Loading the food data...
 "..\.venv\Scripts\python.exe" -m app.seed || goto :failed
 
 if /i not "%~1"=="nobrowser" (
-    start "" /min powershell -NoProfile -Command "Start-Sleep 4; Start-Process 'http://127.0.0.1:8000/docs'"
+    start "" /min powershell -NoProfile -Command "Start-Sleep 4; Start-Process 'http://127.0.0.1:8000/'"
 )
 
 echo.
-echo Server: http://127.0.0.1:8000/docs     Press Ctrl+C to stop.
+echo App: http://127.0.0.1:8000/   API docs: /docs    Press Ctrl+C to stop.
 echo.
 "..\.venv\Scripts\python.exe" -m uvicorn app.main:app --port 8000 || goto :failed
 goto :eof
