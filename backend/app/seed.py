@@ -30,18 +30,29 @@ def to_restaurant(row: dict) -> Restaurant:
     )
 
 
+def save_all(session: Session, objects: list, old: list) -> None:
+    """Update rows that exist; insert the rest together, in batches.
+
+    merge() on a new row asks the database first, one round trip per row, which
+    takes minutes when the database is far away.
+    """
+    existing = {row.id for row in old}
+    for obj in objects:
+        if obj.id in existing:
+            session.merge(obj)
+        else:
+            session.add(obj)
+
+
 def seed(session: Session) -> None:
-    # Load existing rows once, so merge() does not query the database row by row.
-    # The lists must stay in variables, or SQLAlchemy forgets the loaded rows.
+    # Load existing rows once. The lists must stay in variables, or SQLAlchemy
+    # forgets the loaded rows and merge() queries them again.
     old_restaurants = session.scalars(select(Restaurant)).all()
     old_dishes = session.scalars(select(Dish)).all()
 
-    for row in read_json("restaurants.json"):
-        session.merge(to_restaurant(row))
+    save_all(session, [to_restaurant(row) for row in read_json("restaurants.json")], old_restaurants)
     session.flush()  # restaurants must exist before their dishes
-
-    for row in read_json("dishes.json"):
-        session.merge(Dish(**row))
+    save_all(session, [Dish(**row) for row in read_json("dishes.json")], old_dishes)
 
     session.commit()  # one transaction: everything is saved, or nothing
 
