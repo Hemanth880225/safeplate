@@ -1,0 +1,75 @@
+"""The web server.
+
+Run from the backend folder:  uvicorn app.main:app --reload
+"""
+
+from contextlib import asynccontextmanager
+from uuid import uuid4
+
+from fastapi import FastAPI, HTTPException
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+
+from .db import Base, engine
+from .deps import CurrentUser, SessionDep
+from .models import User
+from .schemas import LoginRequest, ProfileData, ProfileResponse, SignupRequest, TokenResponse
+from .security import create_token, hash_password, password_matches
+from .users import apply_profile, create_user
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    Base.metadata.create_all(engine)  # creates missing tables only
+    yield
+
+
+app = FastAPI(title="SafePlate", lifespan=lifespan)
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.post("/api/auth/signup", status_code=201)
+def signup(body: SignupRequest, session: SessionDep) -> TokenResponse:
+    try:
+        user = create_user(session, body.email.lower(), hash_password(body.password), body.profile)
+    except IntegrityError:  # the email column is unique
+        raise HTTPException(409, "This email is already registered") from None
+    return TokenResponse(token=create_token(user.id))
+
+
+@app.post("/api/auth/login")
+def login(body: LoginRequest, session: SessionDep) -> TokenResponse:
+    user = session.scalar(select(User).where(User.email == body.email.strip().lower()))
+    if not password_matches(body.password, user.password_hash if user else None):
+        # Same message for both cases, so nobody can discover who has an account.
+        raise HTTPException(401, "Wrong email or password")
+    return TokenResponse(token=create_token(user.id))
+
+
+def profile_response(user: User) -> ProfileResponse:
+    return ProfileResponse.model_validate(
+        {**{f: getattr(user.profile, f, None) for f in ProfileResponse.model_fields}, "email": user.email}
+    )
+
+
+@app.get("/api/profile")
+def read_profile(user: CurrentUser) -> ProfileResponse:
+    return profile_response(user)
+
+
+@app.put("/api/profile")
+def update_profile(body: ProfileData, user: CurrentUser, session: SessionDep) -> ProfileResponse:
+    apply_profile(user.profile, body)
+    session.commit()
+    return profile_response(user)
+
+
+@app.post("/api/eval/token")
+def eval_token(body: ProfileData, session: SessionDep) -> TokenResponse:
+    """Required by the competition: a fresh test user with the given profile. No login."""
+    user = create_user(session, f"eval-{uuid4().hex}@eval.invalid", None, body)
+    return TokenResponse(token=create_token(user.id))

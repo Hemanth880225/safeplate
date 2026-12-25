@@ -2,7 +2,7 @@
 
 Food ordering through an AI assistant, over MCP. Built for India AI Open, Round 2 (Twiggy Genie).
 
-**Status:** database tables and seeding work. No API yet.
+**Status:** database, sign-up, login, profile and test token work. No ordering yet.
 
 ## Run it (Windows, PowerShell)
 
@@ -25,3 +25,20 @@ Without `DATABASE_URL` in `.env`, a local SQLite file `safeplate.db` is used.
 ## Data
 
 `data/twiggy_genie_v1/` holds the organisers' dataset. Its own README describes the fields.
+
+## Start the server
+
+```powershell
+cd backend
+..\.venv\Scripts\python -m uvicorn app.main:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs.
+
+## Get a test token
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/eval/token -ContentType "application/json" -Body '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
+
+Send it as `Authorization: Bearer <token>`.
