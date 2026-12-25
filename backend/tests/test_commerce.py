@@ -133,6 +133,27 @@ def test_search_filters(session):
     assert catalog.search_restaurants(session, profile, cuisine="chinese") == []
 
 
+@pytest.mark.parametrize(
+    "level, word", [(0, "low"), (2, "low"), (3, "medium"), (4, "high"), (5, "extra")]
+)
+def test_spice_words(level, word):
+    assert catalog.spice_word(level) == word
+
+
+def test_search_by_spice_word(session):
+    profile = person(session)
+    session.get(Dish, "SAFE").spice_level = 5
+    session.commit()
+
+    def found(*words):
+        results = catalog.search_restaurants(session, profile, spice=list(words))
+        return {d.dish_id for r in results for d in r.matching_dishes}
+
+    assert found("extra") == {"SAFE"}
+    assert "SAFE" not in found("low")
+    assert "SAFE" in found("low", "extra")
+
+
 def test_delivery_time_is_prep_plus_travel(session):
     profile = person(session, lat=18.52, lng=73.85)
     assert cart.add_to_cart(session, profile, "SAFE").eta_minutes == 15  # no travel

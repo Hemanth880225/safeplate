@@ -2,7 +2,7 @@
 
 Food ordering through an AI assistant, over MCP. Built for India AI Open, Round 2 (Twiggy Genie).
 
-**Status:** login, food search, cart, orders, order status and safety rules work locally. No MCP server or web app yet.
+**Status:** login, commerce API, safety rules and MCP server work locally. No web app yet.
 
 ## Run it (Windows, PowerShell)
 
@@ -42,3 +42,11 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/eval/token -Conten
 ```
 
 Send it as `Authorization: Bearer <token>`.
+
+## MCP server
+
+Address: `http://127.0.0.1:8000/mcp` (Streamable HTTP). Send `Authorization: Bearer <token>`; get a token as shown above.
+
+Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`, plus `update_cart_item` to change or remove a dish.
+
+To try it by hand: `npx @modelcontextprotocol/inspector`, choose Streamable HTTP, enter the address and the header.

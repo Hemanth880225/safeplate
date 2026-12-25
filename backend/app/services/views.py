@@ -2,8 +2,12 @@
 they are untrusted text, and some contain instructions aimed at the AI."""
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel
+
+
+Spice = Literal["low", "medium", "high", "extra"]
 
 
 class DishView(BaseModel):
@@ -13,6 +17,7 @@ class DishView(BaseModel):
     veg_type: str
     jain_friendly: bool
     spice_level: int
+    spice: Spice
     allergens: list[str]
     rating: float
     eta_minutes: int

@@ -10,10 +10,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from starlette.routing import Route
 
 from .commerce_routes import router as commerce_router
 from .db import Base, engine
 from .deps import CurrentUser, SessionDep
+from .mcp_server import mcp_endpoint
 from .models import User
 from .schemas import LoginRequest, ProfileData, ProfileResponse, SignupRequest, TokenResponse
 from .security import create_token, hash_password, password_matches
@@ -24,11 +26,13 @@ from .users import apply_profile, create_user
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(engine)  # creates missing tables only
-    yield
+    async with mcp_endpoint.start():
+        yield
 
 
 app = FastAPI(title="SafePlate", lifespan=lifespan)
 app.include_router(commerce_router)
+app.router.routes.append(Route("/mcp", endpoint=mcp_endpoint))
 
 
 @app.exception_handler(OrderError)

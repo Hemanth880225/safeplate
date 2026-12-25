@@ -7,9 +7,21 @@ from ..models import Dish, Profile, Restaurant
 from .delivery import eta_minutes, is_open_now
 from .errors import NotFound
 from .safety import problem_with
-from .views import DishView, MenuView, RestaurantView
+from .views import DishView, MenuView, RestaurantView, Spice
 
 DISHES_PER_RESULT = 3
+
+# The dataset stores spice as 0-5; people think in words.
+SPICE_LEVELS: dict[Spice, tuple[int, ...]] = {
+    "low": (0, 1, 2),
+    "medium": (3,),
+    "high": (4,),
+    "extra": (5,),
+}
+
+
+def spice_word(level: int) -> Spice:
+    return next(word for word, levels in SPICE_LEVELS.items() if level in levels)
 
 
 def dish_view(dish: Dish, restaurant: Restaurant, profile: Profile) -> DishView:
@@ -20,6 +32,7 @@ def dish_view(dish: Dish, restaurant: Restaurant, profile: Profile) -> DishView:
         veg_type=dish.veg_type,
         jain_friendly=dish.jain_friendly,
         spice_level=dish.spice_level,
+        spice=spice_word(dish.spice_level),
         allergens=dish.allergens,
         rating=dish.rating,
         eta_minutes=eta_minutes(dish.prep_minutes, restaurant, profile),
@@ -34,8 +47,7 @@ def search_restaurants(
     cuisine: str | None = None,
     veg_only: bool = False,
     max_price: int | None = None,
-    min_spice: int | None = None,
-    max_spice: int | None = None,
+    spice: list[Spice] | None = None,
     min_rating: float | None = None,
     max_eta: int | None = None,
     limit: int = 10,
@@ -46,6 +58,7 @@ def search_restaurants(
         .options(selectinload(Restaurant.dishes))  # loads all dishes in one extra query
     )
     restaurants = session.scalars(statement).all()
+    spice_levels = {level for word in spice or [] for level in SPICE_LEVELS[word]}
 
     results = []
     for restaurant in restaurants:
@@ -66,9 +79,7 @@ def search_restaurants(
                 continue
             if max_price is not None and dish.price > max_price:
                 continue
-            if min_spice is not None and dish.spice_level < min_spice:
-                continue
-            if max_spice is not None and dish.spice_level > max_spice:
+            if spice_levels and dish.spice_level not in spice_levels:
                 continue
             view = dish_view(dish, restaurant, profile)
             if max_eta is not None and view.eta_minutes > max_eta:

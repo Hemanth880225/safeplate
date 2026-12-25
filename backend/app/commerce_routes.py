@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from .deps import CurrentUser, SessionDep
 from .services import cart, catalog, orders
-from .services.views import CartView, MenuView, OrderView, PreviewView, RestaurantView
+from .services.views import CartView, MenuView, OrderView, PreviewView, RestaurantView, Spice
 
 router = APIRouter(prefix="/api")
 
@@ -34,15 +34,14 @@ def search(
     cuisine: str | None = None,
     veg_only: bool = False,
     max_price: int | None = None,
-    min_spice: Annotated[int | None, Query(ge=0, le=5)] = None,
-    max_spice: Annotated[int | None, Query(ge=0, le=5)] = None,
+    spice: Annotated[list[Spice] | None, Query(description="Pick one or more")] = None,
     min_rating: float | None = None,
     max_eta: int | None = None,
     limit: Annotated[int, Query(ge=1, le=50)] = 10,
 ) -> list[RestaurantView]:
     return catalog.search_restaurants(
         session, user.profile, query=query, cuisine=cuisine, veg_only=veg_only,
-        max_price=max_price, min_spice=min_spice, max_spice=max_spice,
+        max_price=max_price, spice=spice,
         min_rating=min_rating, max_eta=max_eta, limit=limit,
     )
 
