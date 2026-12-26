@@ -34,6 +34,15 @@ class RecoveryCode(Base):
     code_hash: Mapped[str]
 
 
+class TokenVersion(Base):
+    """Raised on a password reset, which ends every login made before it."""
+
+    __tablename__ = "token_versions"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    version: Mapped[int]
+
+
 class Identity(Base):
     """The name and photo a user chose to show. Its own table, so an existing database just gains it.
 

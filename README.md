@@ -67,7 +67,7 @@ cd backend
 ..\.venv\Scripts\python -m pytest
 ```
 
-66 tests. They use a temporary database and never call a paid AI.
+72 tests. They use a temporary database and never call a paid AI.
 
 ## Evaluation
 
@@ -95,11 +95,11 @@ The details of every case are in `evals/results.json`.
 
 - `data/twiggy_genie_v1/` is the organisers' dataset.
 - Home page photos are from Pexels; sources are in `frontend/public/slides/README.txt`.
-- Dish photos are from Pexels, matched by dish name and illustrative only; sources are in `frontend/public/dishes/README.txt`.
+- Dish photos are from Pexels and Wikimedia Commons (CC BY-SA 4.0 and CC0), matched by dish name and illustrative only; sources are in `frontend/public/dishes/README.txt`.
 
 ## Known limits
 
 - Allergy checks rely on the allergens listed in the data.
 - Chat memory is kept in the server's memory, so a restart clears it.
-- There is no rate limiting.
-- Resetting a password does not end logins made earlier.
+- Rate limits are kept in the server's memory and suit one server, not several.
+- The visitor's address comes from the host's proxy header, which can be faked; login guessing is also limited per account.

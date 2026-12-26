@@ -1,6 +1,6 @@
 // Crops a chosen picture to a small square before upload, so it stays a few kilobytes.
 // Redrawing it also drops hidden details such as where the photo was taken.
-export async function shrinkPhoto(file, size = 192) {
+export async function shrinkPhoto(file, size = 320) {
   const picture = await createImageBitmap(file);
   const side = Math.min(picture.width, picture.height);
   const canvas = document.createElement("canvas");

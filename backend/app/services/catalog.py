@@ -50,6 +50,24 @@ def name_words(query: str | None) -> list[str]:
     return NOT_A_NAME.sub(" ", query or "").lower().split()
 
 
+def dish_words(words: list[str], restaurant: Restaurant) -> list[str]:
+    """The words left to match against dishes, once a restaurant's name is taken out.
+
+    "Desi Darbar 65" and "biryani from desi darbar" both name the place, not a dish.
+    """
+    text = " ".join(words)
+    full = restaurant.name.lower()
+    base = re.sub(r"\s+\d+$", "", full)
+    if " " not in base:
+        return words
+    named = re.search(rf"\b{re.escape(base)}\b(\s+\d+\b)?", text)
+    # "Desi Darbar 65" must not find Desi Darbar 11, but "desi darbar" finds both.
+    if not named or (named[1] and f"{base} {named[1].strip()}" != full):
+        return words
+    rest = text[:named.start()] + text[named.end():]
+    return [word for word in rest.split() if word not in ("from", "at")]
+
+
 def search_restaurants(
     session: Session,
     profile: Profile,
@@ -76,20 +94,21 @@ def search_restaurants(
 
     results = []
     for restaurant in restaurants:
-        if not restaurant.is_open or is_open_now(restaurant) == closed:
+        if (restaurant.is_open and is_open_now(restaurant)) == closed:
             continue
         if cuisine and restaurant.cuisine.lower() != cuisine:
             continue
         if min_rating is not None and restaurant.rating < min_rating:
             continue
 
+        wanted = dish_words(words, restaurant)
         matches = []
         for dish in restaurant.dishes:
             if problem_with(dish, profile):
                 continue
             if veg_only and dish.veg_type != "veg":
                 continue
-            if not all(word in dish.name.lower() for word in words):
+            if not all(word in dish.name.lower() for word in wanted):
                 continue
             if max_price is not None and dish.price > max_price:
                 continue
@@ -124,9 +143,12 @@ def closed_note(session: Session, profile: Profile, **filters) -> str | None:
     found = search_restaurants(session, profile, closed=True, **{**filters, "max_eta": None, "limit": 3})
     if not found:
         return None
-    places = ", ".join(
-        f"{r.name} (opens {session.get(Restaurant, r.restaurant_id).opens_at:%H:%M})" for r in found
-    )
+    places = []
+    for r in found:
+        saved = session.get(Restaurant, r.restaurant_id)
+        when = f"opens {saved.opens_at:%H:%M}" if saved.is_open else "not taking orders at present"
+        places.append(f"{r.name} ({when})")
+    places = ", ".join(places)
     return f"Nothing open matches right now. These have matching dishes but are closed: {places}. Times are IST."
 
 

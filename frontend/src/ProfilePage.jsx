@@ -50,31 +50,35 @@ export default function ProfilePage({ me, onMe }) {
   if (!profile) return <main className="card">{note || "Loading..."}</main>;
 
   return (
-    <main className="card">
-      <div className="profile-head">
+    <main className="profile-page">
+      {/* Left: who you are. Only the photo can be changed here. */}
+      <aside className="card who">
         <Avatar photo={me.image} large />
-        <div>
-          <h2>{me.name || "My profile"}</h2>
-          <small>{profile.email}</small>
-          <div className="photo-actions">
-            <label className="file">
-              {me.image ? "Change photo" : "Add photo"}
-              <input type="file" accept="image/*" onChange={pick} />
-            </label>
-            {me.image && <button type="button" className="link" onClick={() => changePhoto(null)}>Remove</button>}
-          </div>
+        <h2>{me.name || "My profile"}</h2>
+        <small>{profile.email}</small>
+        <div className="photo-actions">
+          <label className="file">
+            {me.image ? "Change photo" : "Add photo"}
+            <input type="file" accept="image/*" onChange={pick} />
+          </label>
+          {me.image && <button type="button" className="link" onClick={() => changePhoto(null)}>Remove</button>}
         </div>
-      </div>
-      <form onSubmit={save}>
-        <label>
-          Name
-          <input value={name} maxLength={60} autoComplete="name"
-            onChange={(e) => { setName(e.target.value); setNote(""); }} />
-        </label>
-        <ProfileFields profile={profile} onChange={(p) => { setProfile(p); setNote(""); }} />
-        {note && <p role="status">{note}</p>}
-        <button className="primary">Save</button>
-      </form>
+      </aside>
+
+      {/* Right: everything you can edit. */}
+      <section className="card">
+        <h2>Your details</h2>
+        <form onSubmit={save}>
+          <label>
+            Name
+            <input value={name} maxLength={60} autoComplete="name"
+              onChange={(e) => { setName(e.target.value); setNote(""); }} />
+          </label>
+          <ProfileFields profile={profile} onChange={(p) => { setProfile(p); setNote(""); }} />
+          {note && <p role="status">{note}</p>}
+          <button className="primary">Save</button>
+        </form>
+      </section>
     </main>
   );
 }

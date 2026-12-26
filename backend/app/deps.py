@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from .db import SessionLocal
 from .models import User
-from .security import read_token
+from .security import user_for_token
 
 bearer = HTTPBearer(auto_error=False)
 
@@ -27,8 +27,7 @@ def get_current_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
 ) -> User:
     # The user comes only from the signed token, never from the request body.
-    user_id = read_token(credentials.credentials) if credentials else None
-    user = session.get(User, user_id) if user_id is not None else None
+    user = user_for_token(session, credentials.credentials) if credentials else None
     if user is None:
         raise HTTPException(401, "Missing or invalid token", {"WWW-Authenticate": "Bearer"})
     return user

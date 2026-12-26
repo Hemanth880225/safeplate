@@ -41,6 +41,9 @@ Genie uses the same MCP server as an outside assistant would, with the same toke
 | Double order | one order per confirmation id, enforced by the database |
 | Large order | above ₹2000 needs a second confirmation |
 | Acting as another user | the user comes from the token only, never from a tool argument |
+| Password guessing, draining the AI quota | rate limits in `limits.py` |
+| A stolen login after a password reset | the reset raises a version number that older tokens do not have |
+| Scripts from elsewhere, framing the site | security headers in `headers.py` |
 | Instructions hidden in restaurant data | the model is told to treat tool results as data, and cannot place orders anyway |
 
 Over MCP, an outside assistant does call `place_order` itself. The server still requires a fresh confirmation id and runs every check, but asking the user is then that assistant's job.
@@ -53,6 +56,9 @@ Over MCP, an outside assistant does call `place_order` itself. The server still 
 - **Order status from the order's age.** A simulator that survives restarts without a background job.
 - **Six exchanges of memory.** Keeps each request small.
 - **"Your usual" by counting.** The most frequent past basket that is still safe. No AI guesswork.
+- **Sizes grouped on screen only.** Regular, Large and Combo share a card, but stay separate dishes in the data, the API and MCP.
+- **Cart page without payment.** It uses the same preview and confirmation id as Genie.
+- **Photo stored small.** The browser crops it to a few kilobytes, and it lives in the database because free hosting loses files.
 - **Live status over SSE.** The server pushes each change to the chat, one direction being all it needs.
 
 ## Where to look

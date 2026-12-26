@@ -4,11 +4,12 @@ import json
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import BaseModel, ConfigDict, Field
 
+from .. import limits
 from ..deps import CurrentUser, SessionDep, bearer
 from . import agent, rules
 
@@ -31,7 +32,11 @@ def chat(
     user: CurrentUser,
     session: SessionDep,
     credentials: Annotated[HTTPAuthorizationCredentials, Depends(bearer)],
+    request: Request,
 ) -> StreamingResponse:
+    # Every message costs AI quota.
+    limits.allow("chat-user", user.id, 15, 60)
+    limits.allow("chat-address", limits.address(request), 40, 60)
     # An allergy said in chat is saved first, so the tools enforce it in code.
     notice = None
     new = sorted(set(rules.allergies_mentioned(body.message)) - set(user.profile.allergens))
@@ -39,13 +44,13 @@ def chat(
         user.profile.allergens = sorted({*user.profile.allergens, *new})
         session.commit()
         notice = f"I added {', '.join(new)} to your allergies. You can change this in your profile."
-    user_id, token = user.id, credentials.credentials
+    user_id, token, budget = user.id, credentials.credentials, user.profile.budget
 
     async def stream():
         if notice:
             yield event({"type": "notice", "text": notice})
         try:
-            async for item in agent.respond(user_id, token, body.message):
+            async for item in agent.respond(user_id, token, body.message, budget):
                 yield event(item)
         except Exception:  # the stream has started, so report the failure inside it
             logging.exception("Genie failed")

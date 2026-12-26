@@ -1,7 +1,15 @@
 // A photo for a dish, chosen from its name. It shows the kind of dish, not this restaurant's plate.
-// Dishes without a good photo keep the emoji picture from foodArt.js.
+// A dish without a photo keeps the emoji picture from foodArt.js. Credits: public/dishes/README.txt.
 
 const OWN = new Set([
+  "bhel-puri",
+  "dabeli",
+  "lemon-rice",
+  "rasmalai",
+  "rava-upma",
+  "sprouts-chaat",
+  "kadai-paneer",
+  "veg-hakka-noodles",
   "aloo-paratha",
   "butter-chicken",
   "chettinad-chicken",

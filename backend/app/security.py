@@ -8,9 +8,10 @@ from datetime import timedelta
 
 import bcrypt
 import jwt
+from sqlalchemy.orm import Session
 
 from .db import DATABASE_URL
-from .models import utc_now
+from .models import TokenVersion, User, utc_now
 
 TOKEN_LIFETIME = timedelta(days=7)
 ALGORITHM = "HS256"
@@ -46,20 +47,28 @@ def password_matches(password: str, password_hash: str | None) -> bool:
     return matches and password_hash is not None
 
 
-def create_token(user_id: int) -> str:
-    claims = {"sub": str(user_id), "exp": utc_now() + TOKEN_LIFETIME}
+def token_version(session: Session, user_id: int) -> int:
+    saved = session.get(TokenVersion, user_id)
+    return saved.version if saved else 0
+
+
+def create_token(user_id: int, version: int = 0) -> str:
+    claims = {"sub": str(user_id), "ver": version, "exp": utc_now() + TOKEN_LIFETIME}
     return jwt.encode(claims, JWT_SECRET, algorithm=ALGORITHM)
 
 
-def read_token(token: str) -> int | None:
-    """The user id inside a valid token, or None if it is fake or expired."""
+def user_for_token(session: Session, token: str) -> User | None:
+    """The user a token belongs to. None if it is fake, expired or older than a password reset."""
     try:
         claims = jwt.decode(
             token, JWT_SECRET, algorithms=[ALGORITHM], options={"require": ["sub", "exp"]}
         )
-        return int(claims["sub"])
+        user_id = int(claims["sub"])
     except (jwt.InvalidTokenError, ValueError):
         return None
+    if claims.get("ver", 0) != token_version(session, user_id):
+        return None
+    return session.get(User, user_id)
 
 
 def new_recovery_code() -> str:

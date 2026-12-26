@@ -15,6 +15,7 @@ from app.models import Confirmation, Dish, Order, Restaurant, utc_now
 from app.schemas import ProfileData
 from app.security import create_token
 from app.services import cart, catalog, delivery, history, orders
+from app.services.catalog import dish_words
 from app.services.errors import NotFound, OrderError
 from app.users import create_user
 
@@ -329,3 +330,13 @@ def test_live_events_follow_an_order_to_delivery(engine, monkeypatch):
         assert api.get("/api/orders/usual", headers=mine).json()["restaurant_id"] == "R1"
     finally:
         app.dependency_overrides.clear()
+
+
+def test_a_restaurant_can_be_found_by_its_name():
+    place = Restaurant(name="Desi Darbar 65")
+    assert dish_words(["desi", "darbar", "65"], place) == []
+    assert dish_words("biryani from desi darbar".split(), place) == ["biryani"]
+    assert dish_words(["masala", "dosa"], place) == ["masala", "dosa"]
+    other = Restaurant(name="Desi Darbar 11")
+    assert dish_words(["desi", "darbar", "65"], other) == ["desi", "darbar", "65"]
+    assert dish_words(["desi", "darbar"], other) == []

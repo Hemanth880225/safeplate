@@ -17,8 +17,7 @@ from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 
 from .db import SessionLocal
-from .models import User
-from .security import read_token
+from .security import user_for_token
 from .services import cart, catalog, history, orders
 from .services.errors import OrderError
 from .services.views import CartView, MenuView, OrderView, PreviewView, RestaurantView, Spice, UsualView
@@ -47,17 +46,16 @@ class UsualResult(BaseModel):
     usual: UsualView | None  # None: no past order that is still safe
 
 
-def user_id_from(headers) -> int | None:
+def bearer_token(headers) -> str:
     scheme, _, token = (headers or {}).get("authorization", "").partition(" ")
-    return read_token(token.strip()) if scheme.lower() == "bearer" else None
+    return token.strip() if scheme.lower() == "bearer" else ""
 
 
 @contextmanager
 def as_user(ctx: Context) -> Iterator[tuple]:
     """A database session and the caller's profile. Refusals become readable tool errors."""
-    user_id = user_id_from(ctx.headers)
     with SessionLocal() as session:
-        user = session.get(User, user_id) if user_id is not None else None
+        user = user_for_token(session, bearer_token(ctx.headers))
         if user is None:
             raise ToolError("Missing or invalid token")
         try:
@@ -71,7 +69,7 @@ def as_user(ctx: Context) -> Iterator[tuple]:
 @server.tool(annotations=READ)
 def search_restaurants(
     ctx: Context,
-    query: Annotated[str | None, Field(description="Words from a dish name, e.g. biryani. Diet and allergies are applied automatically")] = None,
+    query: Annotated[str | None, Field(description="Words from a dish name, e.g. biryani, and/or a restaurant's name. Diet and allergies are applied automatically")] = None,
     cuisine: str | None = None,
     veg_only: bool = False,
     max_price: Annotated[int | None, Field(description="Highest price of one dish, rupees")] = None,
@@ -187,7 +185,9 @@ class McpEndpoint:
         return server.session_manager.run()
 
     async def __call__(self, scope, receive, send) -> None:
-        if user_id_from(Headers(scope=scope)) is None:
+        with SessionLocal() as session:
+            known = user_for_token(session, bearer_token(Headers(scope=scope)))
+        if known is None:
             response = JSONResponse(
                 {"error": "Missing or invalid token"}, 401, {"WWW-Authenticate": "Bearer"}
             )

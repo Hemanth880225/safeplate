@@ -1,16 +1,10 @@
 // Shown for an address that does not exist.
 import Cravings from "./Cravings.jsx";
-import Logo from "./Logo.jsx";
 
 export default function NotFoundPage({ loggedIn, go }) {
   const next = loggedIn ? "/menu" : "/register";
   return (
     <div className="home lost">
-      <header>
-        <Logo />
-        <button onClick={() => go(loggedIn ? "/chat" : "/login")}>{loggedIn ? "My chat" : "Log in"}</button>
-      </header>
-
       <main>
         <div className="big" role="img" aria-label="404">
           <span>4</span>

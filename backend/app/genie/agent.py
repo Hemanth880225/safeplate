@@ -28,6 +28,7 @@ SYSTEM = """You are Genie, a food ordering assistant for SafePlate.
   in the search query.
 - search_restaurants already returns dish ids, prices and delivery times. Do not call get_menu
   unless the user asks for a restaurant's menu or no result fits.
+- To find a restaurant the user names, search with its name as the query.
 - When the user has chosen, or asked you to order, add to the cart and call preview_order.
 - For "my usual" or "same as last time", call get_usual_order, add each of its items with
   add_to_cart, then call preview_order. If there is none, or it is closed, say so.
@@ -150,7 +151,7 @@ async def place_pending(client: Client, chat: Chat) -> AsyncIterator[dict]:
         yield {"type": "reply", "text": f"I could not place it. {data}"}
 
 
-async def think(client: Client, chat: Chat, message: str) -> AsyncIterator[dict]:
+async def think(client: Client, chat: Chat, message: str, budget: int | None) -> AsyncIterator[dict]:
     listed = (await client.list_tools()).tools
     tools = [
         {"type": "function", "function": {"name": t.name, "description": t.description, "parameters": t.input_schema}}
@@ -160,6 +161,9 @@ async def think(client: Client, chat: Chat, message: str) -> AsyncIterator[dict]
     allowed = {t["function"]["name"] for t in tools}
 
     system = SYSTEM
+    if budget:
+        system += (f"\nThe user's usual budget is ₹{budget} an order. Suggest dishes within it (use max_price). "
+                   "If what they ask for costs more, show it and say it is above their budget.")
     if chat.seen:
         system += "\nDishes shown recently: " + "; ".join(chat.seen.values())
     messages = [{"role": "system", "content": system}, *chat.history, {"role": "user", "content": message}]
@@ -216,7 +220,7 @@ async def think(client: Client, chat: Chat, message: str) -> AsyncIterator[dict]
     yield {"type": "reply", "text": "That took too many steps. Please ask in a simpler way."}
 
 
-async def respond(user_id: int, token: str, message: str) -> AsyncIterator[dict]:
+async def respond(user_id: int, token: str, message: str, budget: int | None = None) -> AsyncIterator[dict]:
     """Everything that happens for one chat message, as a stream of events."""
     chat = chats.setdefault(user_id, Chat())
     async with chat.lock:
@@ -236,7 +240,7 @@ async def respond(user_id: int, token: str, message: str) -> AsyncIterator[dict]
             else:
                 chat.pending = None  # anything else: the old preview no longer stands
                 chat.limit = rules.price_limit(message) or chat.limit
-                events = think(client, chat, message)
+                events = think(client, chat, message, budget)
             if events:
                 async for event in events:
                     if event["type"] == "reply":

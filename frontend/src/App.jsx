@@ -60,12 +60,12 @@ export default function App() {
 
   session.onExpired = () => login(null);
 
-  if (!known) return <NotFoundPage loggedIn={Boolean(token)} go={go} />;
-  if (!allowed) return null; // for the instant before the redirect
-
   const header = (
     <Header loggedIn={Boolean(token)} path={path} go={go} me={me} cartCount={cartCount} onLogout={() => login(null)} />
   );
+
+  if (!known) return <>{header}<NotFoundPage loggedIn={Boolean(token)} go={go} /></>;
+  if (!allowed) return null; // for the instant before the redirect
 
   if (path === "/about") return <>{header}<AboutPage loggedIn={Boolean(token)} go={go} /></>;
 
