@@ -28,6 +28,7 @@ const OWN = new Set([
   "medu-vada",
   "millet-khichdi",
   "mutton-biryani",
+  "mysore-masala-dosa",
   "paneer-biryani",
   "paneer-butter-masala",
   "paneer-tikka-salad",
@@ -47,7 +48,6 @@ const OWN = new Set([
 // These reuse a photo the home page already has.
 const SHARED = {
   "masala-dosa": "dosa",
-  "mysore-masala-dosa": "dosa",
   "hyderabadi-chicken-biryani": "biryani",
   "chole-bhature": "bhature",
   "idli-sambar": "idli",

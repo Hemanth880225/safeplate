@@ -36,6 +36,10 @@ class RestaurantView(BaseModel):
 class MenuView(BaseModel):
     restaurant_id: str
     name: str
+    cuisine: str
+    rating: float
+    opens_at: str  # "10:00"
+    closes_at: str
     is_open: bool
     dishes: list[DishView]
     hidden_unsafe_dishes: int

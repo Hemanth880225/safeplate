@@ -160,6 +160,10 @@ def get_menu(session: Session, profile: Profile, restaurant_id: str) -> MenuView
     return MenuView(
         restaurant_id=restaurant.id,
         name=restaurant.name,
+        cuisine=restaurant.cuisine,
+        rating=restaurant.rating,
+        opens_at=f"{restaurant.opens_at:%H:%M}",
+        closes_at=f"{restaurant.closes_at:%H:%M}",
         is_open=is_open_now(restaurant),
         dishes=[dish_view(d, restaurant, profile) for d in sorted(safe, key=lambda d: d.id)],
         hidden_unsafe_dishes=len(restaurant.dishes) - len(safe),

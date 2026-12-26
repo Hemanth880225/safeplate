@@ -62,3 +62,4 @@ kadai-paneer.jpg
 veg-hakka-noodles.jpg
   "Hot and spicy hakka noodles in West Bengal, India, photographed on December 5, 2023.jpg" by Billjones94, CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
   https://commons.wikimedia.org/wiki/File:Hot_and_spicy_hakka_noodles_in_West_Bengal,_India,_photographed_on_December_5,_2023.jpg
+mysore-masala-dosa.jpg: "Mysore masala dosa (2912728481)" by Mike Linksvayer, CC0, https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_(2912728481).jpg

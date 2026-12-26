@@ -8,6 +8,9 @@ import { dishPhoto } from "./dishPhoto.js";
 const DIETS = [["veg", "Vegetarian"], ["jain", "Jain"], ["eggetarian", "Veg + egg"], ["nonveg", "Non-veg"]];
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
 
+// The data has no restaurant photos, so one of its dishes stands in.
+const photoFor = (dish) => dishPhoto(dish?.name ?? "") ?? "/slides/dosa.jpg";
+
 export default function BrowseMenu({ onAdd, onProfileChange }) {
   const [profile, setProfile] = useState(null);
   const [restaurants, setRestaurants] = useState(null);
@@ -82,7 +85,15 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
       {menu ? (
         <>
           <button className="link" onClick={() => setMenu(null)}>← All restaurants</button>
-          <h2>{menu.name}</h2>
+          <div className="cover">
+            <img src={photoFor(menu.dishes[0])} alt="" />
+            <div>
+              <h2>{menu.name}</h2>
+              <p>{menu.cuisine} · ★ {menu.rating}
+                {menu.dishes.length > 0 && ` · from ${Math.min(...menu.dishes.map((dish) => dish.eta_minutes))} min`}</p>
+              <p>{profile.city} · open {menu.opens_at}–{menu.closes_at}</p>
+            </div>
+          </div>
           {!menu.is_open && <p className="error">Closed right now, so it cannot take orders.</p>}
           <DishCards avoid={profile.allergens} onAdd={onAdd}
             dishes={menu.dishes.map((dish) => ({ ...dish, restaurant_name: menu.name }))} />
@@ -110,7 +121,7 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
             <div className="places">
               {restaurants?.map((r) => (
                 <button key={r.restaurant_id} className="place-card" onClick={() => open(r.restaurant_id)}>
-                  <img src={dishPhoto(r.matching_dishes[0]?.name ?? "") ?? "/slides/dosa.jpg"} alt="" loading="lazy" />
+                  <img src={photoFor(r.matching_dishes[0])} alt="" loading="lazy" />
                   <strong>{r.name}</strong>
                   <small>{r.cuisine}</small>
                   <small>★ {r.rating} · from {r.eta_minutes} min</small>
