@@ -16,3 +16,4 @@ dist/
 
 # downloaded archive (the extracted files are kept)
 data/*.zip
+evals/results_partial.json

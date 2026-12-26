@@ -1,6 +1,6 @@
-"""Talk to an LLM. Gemini first, OpenRouter if Gemini fails.
+"""Talk to an LLM. Gemini first, then a second Gemini model, then OpenRouter.
 
-Both offer the same "OpenAI-style" chat address, so one function serves both.
+All offer the same "OpenAI-style" chat address, so one function serves both.
 """
 
 import logging
@@ -17,6 +17,11 @@ PROVIDERS = [
         "GEMINI_API_KEY", "GEMINI_MODEL", "gemini-3.5-flash-lite",
     ),
     (
+        "gemini-backup",  # the free limit is counted per model, so this one has its own
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "GEMINI_API_KEY", "GEMINI_BACKUP_MODEL", "gemini-3.1-flash-lite",
+    ),
+    (
         "openrouter",
         "https://openrouter.ai/api/v1/chat/completions",
         "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "openrouter/free",
@@ -27,6 +32,7 @@ PROVIDERS = [
 TIMEOUT_SECONDS = 25
 COOLDOWN_SECONDS = 60  # after a failure, try the other provider first
 failed_at: dict[str, float] = {}
+usage_listeners: list = []  # the eval script counts tokens through this
 
 
 def recently_failed(name: str) -> bool:
@@ -58,15 +64,18 @@ async def complete(messages: list[dict], tools: list[dict], prefer: str | None =
                 continue
             body = {
                 "model": os.getenv(model_variable) or default_model,
-                "messages": messages if name == "gemini" else [without_provider_extras(m) for m in messages],
+                "messages": messages if name.startswith("gemini") else [without_provider_extras(m) for m in messages],
                 "tools": tools,
                 "temperature": 0.2,  # ordering needs consistency, not creativity
             }
             try:
                 response = await client.post(url, json=body, headers={"Authorization": f"Bearer {key}"})
                 response.raise_for_status()
-                message = response.json()["choices"][0]["message"]
-                logging.warning("LLM answered: %s %s", name, response.json().get("model", ""))
+                reply = response.json()
+                message = reply["choices"][0]["message"]
+                logging.info("LLM answered: %s %s", name, reply.get("model", ""))
+                for listener in usage_listeners:
+                    listener(name, reply.get("model") or body["model"], reply.get("usage") or {})
                 failed_at.pop(name, None)
                 return message, name
             except httpx.HTTPStatusError as error:

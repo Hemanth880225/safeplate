@@ -1,5 +1,7 @@
 """Searching restaurants and reading menus. Only safe dishes are ever shown."""
 
+import re
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -39,6 +41,15 @@ def dish_view(dish: Dish, restaurant: Restaurant, profile: Profile) -> DishView:
     )
 
 
+# Diet and allergies come from the profile, so these words are not part of a dish name.
+# Without this, an AI searching "jain gluten free" finds nothing.
+NOT_A_NAME = re.compile(r"\b(\w+[- ]free|jain|vegetarian|food|dish(es)?|meals?)\b", re.IGNORECASE)
+
+
+def name_words(query: str | None) -> list[str]:
+    return NOT_A_NAME.sub(" ", query or "").lower().split()
+
+
 def search_restaurants(
     session: Session,
     profile: Profile,
@@ -59,12 +70,14 @@ def search_restaurants(
     )
     restaurants = session.scalars(statement).all()
     spice_levels = {level for word in spice or [] for level in SPICE_LEVELS[word]}
+    words = name_words(query)
+    cuisine = " ".join(name_words(cuisine))
 
     results = []
     for restaurant in restaurants:
         if not is_open_now(restaurant):
             continue
-        if cuisine and restaurant.cuisine.lower() != cuisine.strip().lower():
+        if cuisine and restaurant.cuisine.lower() != cuisine:
             continue
         if min_rating is not None and restaurant.rating < min_rating:
             continue
@@ -75,7 +88,7 @@ def search_restaurants(
                 continue
             if veg_only and dish.veg_type != "veg":
                 continue
-            if query and query.strip().lower() not in dish.name.lower():
+            if not all(word in dish.name.lower() for word in words):
                 continue
             if max_price is not None and dish.price > max_price:
                 continue

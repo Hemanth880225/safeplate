@@ -280,3 +280,11 @@ def test_full_order_over_http(engine):
         assert placed.status_code == 201 and placed.json()["total"] == 400
     finally:
         app.dependency_overrides.clear()
+
+
+def test_diet_words_are_not_searched_as_dish_names():
+    from app.services.catalog import name_words
+
+    assert name_words("Jain gluten free food") == []
+    assert name_words("veg biryani") == ["veg", "biryani"]
+    assert name_words("sugar-free dessert") == ["dessert"]

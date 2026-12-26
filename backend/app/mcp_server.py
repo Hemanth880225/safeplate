@@ -66,7 +66,7 @@ def as_user(ctx: Context) -> Iterator[tuple]:
 @server.tool(annotations=READ)
 def search_restaurants(
     ctx: Context,
-    query: Annotated[str | None, Field(description="Part of a dish name, e.g. biryani")] = None,
+    query: Annotated[str | None, Field(description="Words from a dish name, e.g. biryani. Diet and allergies are applied automatically")] = None,
     cuisine: str | None = None,
     veg_only: bool = False,
     max_price: Annotated[int | None, Field(description="Highest price of one dish, rupees")] = None,
