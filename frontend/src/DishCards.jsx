@@ -1,5 +1,7 @@
 // Dishes Genie found, with what matters for safety on each card.
 
+import { foodArt } from "./foodArt.js";
+
 const VEG_LABEL = { veg: "Vegetarian", egg: "Contains egg", nonveg: "Non-vegetarian" };
 const readable = (allergen) => allergen.replace("_", " ");
 
@@ -8,6 +10,9 @@ export default function DishCards({ dishes, avoid, onAdd }) {
     <div className="dishes">
       {dishes.map((dish) => (
         <article key={dish.dish_id} className="dish">
+          <div className="art" style={{ background: foodArt(dish.name).tint }} aria-hidden="true">
+            {foodArt(dish.name).icon}
+          </div>
           <h3>
             <span className={`veg-mark ${dish.veg_type}`} role="img" aria-label={VEG_LABEL[dish.veg_type]} />
             {dish.name}

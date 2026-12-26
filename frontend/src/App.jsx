@@ -3,6 +3,7 @@ import { getToken, session, setToken } from "./api.js";
 import AuthPage from "./AuthPage.jsx";
 import ChatPage from "./ChatPage.jsx";
 import HomePage from "./HomePage.jsx";
+import Logo from "./Logo.jsx";
 import ProfilePage from "./ProfilePage.jsx";
 
 export default function App() {
@@ -29,7 +30,7 @@ export default function App() {
   return (
     <>
       <header>
-        <span className="brand">🍽️ SafePlate</span>
+        <Logo />
         <nav>
           <button aria-pressed={page === "chat"} onClick={() => setPage("chat")}>Order</button>
           <button aria-pressed={page === "profile"} onClick={() => setPage("profile")}>Profile</button>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "./api.js";
+import Logo from "./Logo.jsx";
 import PasswordInput from "./PasswordInput.jsx";
 import ProfileFields, { EMPTY_PROFILE, toProfileBody } from "./ProfileFields.jsx";
 
@@ -52,7 +53,7 @@ export default function AuthPage({ startMode, onLogin, onHome }) {
   return (
     <main className="card auth">
       <button className="link" onClick={onHome}>← Home</button>
-      <h1>🍽️ SafePlate</h1>
+      <h1><Logo /></h1>
       <p>Order food by chatting. Your allergies and diet are always respected.</p>
       <form onSubmit={submit}>
         <label>

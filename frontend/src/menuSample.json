@@ -1,0 +1,892 @@
+{
+ "Bengaluru": [
+  {
+   "name": "Chaat Hub 1",
+   "cuisine": "South Indian",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Mysore Masala Dosa",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [],
+     "price": 343
+    },
+    {
+     "name": "Chettinad Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 286
+    },
+    {
+     "name": "Rava Upma",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "gluten",
+      "tree_nut"
+     ],
+     "price": 343
+    },
+    {
+     "name": "Idli Sambar",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 286
+    },
+    {
+     "name": "Lemon Rice",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "peanut"
+     ],
+     "price": 228
+    }
+   ]
+  },
+  {
+   "name": "Tadka Cafe 73",
+   "cuisine": "North Indian",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Aloo Paratha",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "dairy"
+     ],
+     "price": 409
+    },
+    {
+     "name": "Rogan Josh",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 272
+    },
+    {
+     "name": "Paneer Butter Masala",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 409
+    },
+    {
+     "name": "Butter Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 341
+    },
+    {
+     "name": "Jeera Rice",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 272
+    }
+   ]
+  },
+  {
+   "name": "Royal Co 19",
+   "cuisine": "Chinese",
+   "rating": 4.4,
+   "dishes": [
+    {
+     "name": "Veg Hakka Noodles",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "soy"
+     ],
+     "price": 286
+    },
+    {
+     "name": "Schezwan Fried Rice",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "soy"
+     ],
+     "price": 286
+    },
+    {
+     "name": "Kung Pao Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "peanut",
+      "soy"
+     ],
+     "price": 343
+    },
+    {
+     "name": "Chilli Paneer",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy",
+      "soy"
+     ],
+     "price": 286
+    },
+    {
+     "name": "Egg Fried Rice",
+     "veg": "egg",
+     "jain": false,
+     "allergens": [
+      "egg",
+      "soy"
+     ],
+     "price": 286
+    }
+   ]
+  }
+ ],
+ "Mumbai": [
+  {
+   "name": "Masala Cafe 68",
+   "cuisine": "Biryani",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Veg Dum Biryani",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "tree_nut"
+     ],
+     "price": 231
+    },
+    {
+     "name": "Mutton Biryani",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 184
+    },
+    {
+     "name": "Paneer Biryani",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy",
+      "tree_nut"
+     ],
+     "price": 277
+    },
+    {
+     "name": "Egg Biryani",
+     "veg": "egg",
+     "jain": false,
+     "allergens": [
+      "egg"
+     ],
+     "price": 184
+    },
+    {
+     "name": "Hyderabadi Chicken Biryani",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 231
+    }
+   ]
+  },
+  {
+   "name": "Desi Kitchen 74",
+   "cuisine": "South Indian",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Rava Upma",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "gluten",
+      "tree_nut"
+     ],
+     "price": 341
+    },
+    {
+     "name": "Masala Dosa",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [],
+     "price": 341
+    },
+    {
+     "name": "Lemon Rice",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "peanut"
+     ],
+     "price": 341
+    },
+    {
+     "name": "Chettinad Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 272
+    },
+    {
+     "name": "Medu Vada",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 272
+    }
+   ]
+  },
+  {
+   "name": "Chaat Darbar 92",
+   "cuisine": "Chinese",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Egg Fried Rice",
+     "veg": "egg",
+     "jain": false,
+     "allergens": [
+      "egg",
+      "soy"
+     ],
+     "price": 286
+    },
+    {
+     "name": "Veg Hakka Noodles",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "soy"
+     ],
+     "price": 228
+    },
+    {
+     "name": "Chilli Paneer",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy",
+      "soy"
+     ],
+     "price": 228
+    },
+    {
+     "name": "Schezwan Fried Rice",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "soy"
+     ],
+     "price": 343
+    },
+    {
+     "name": "Kung Pao Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "peanut",
+      "soy"
+     ],
+     "price": 228
+    }
+   ]
+  }
+ ],
+ "Delhi": [
+  {
+   "name": "Dragon Express 9",
+   "cuisine": "North Indian",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Jeera Rice",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 341
+    },
+    {
+     "name": "Chole Bhature",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten"
+     ],
+     "price": 272
+    },
+    {
+     "name": "Dal Makhani",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 409
+    },
+    {
+     "name": "Aloo Paratha",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "dairy"
+     ],
+     "price": 341
+    },
+    {
+     "name": "Rogan Josh",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 272
+    }
+   ]
+  },
+  {
+   "name": "Spice Kitchen 15",
+   "cuisine": "Seafood",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Veg Thali",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 494
+    },
+    {
+     "name": "Fish Fry",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 395
+    },
+    {
+     "name": "Crab Masala",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "shellfish"
+     ],
+     "price": 494
+    },
+    {
+     "name": "Prawn Curry",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "shellfish"
+     ],
+     "price": 395
+    }
+   ]
+  },
+  {
+   "name": "Dosa Cafe 21",
+   "cuisine": "Street Food",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Bhel Puri",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "peanut"
+     ],
+     "price": 138
+    },
+    {
+     "name": "Dabeli",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "peanut",
+      "gluten"
+     ],
+     "price": 138
+    },
+    {
+     "name": "Chicken Kathi Roll",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "egg"
+     ],
+     "price": 138
+    },
+    {
+     "name": "Pav Bhaji",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "dairy"
+     ],
+     "price": 115
+    },
+    {
+     "name": "Vada Pav",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "peanut"
+     ],
+     "price": 92
+    }
+   ]
+  }
+ ],
+ "Hyderabad": [
+  {
+   "name": "Sweet Express 40",
+   "cuisine": "Seafood",
+   "rating": 4.8,
+   "dishes": [
+    {
+     "name": "Fish Fry",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 478
+    },
+    {
+     "name": "Prawn Curry",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "shellfish"
+     ],
+     "price": 478
+    },
+    {
+     "name": "Veg Thali",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 399
+    },
+    {
+     "name": "Crab Masala",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "shellfish"
+     ],
+     "price": 399
+    }
+   ]
+  },
+  {
+   "name": "Dosa Darbar 58",
+   "cuisine": "South Indian",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Rava Upma",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "gluten",
+      "tree_nut"
+     ],
+     "price": 409
+    },
+    {
+     "name": "Chettinad Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 341
+    },
+    {
+     "name": "Lemon Rice",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "peanut"
+     ],
+     "price": 409
+    },
+    {
+     "name": "Medu Vada",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 272
+    },
+    {
+     "name": "Masala Dosa",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [],
+     "price": 272
+    }
+   ]
+  },
+  {
+   "name": "Biryani Hub 70",
+   "cuisine": "Healthy",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Paneer Tikka Salad",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 405
+    },
+    {
+     "name": "Grilled Chicken Bowl",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 270
+    },
+    {
+     "name": "Quinoa Salad",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "tree_nut"
+     ],
+     "price": 338
+    },
+    {
+     "name": "Sprouts Chaat",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 270
+    },
+    {
+     "name": "Millet Khichdi",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 338
+    }
+   ]
+  }
+ ],
+ "Chennai": [
+  {
+   "name": "Masala Junction 18",
+   "cuisine": "South Indian",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Chettinad Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 409
+    },
+    {
+     "name": "Rava Upma",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "gluten",
+      "tree_nut"
+     ],
+     "price": 341
+    },
+    {
+     "name": "Lemon Rice",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "peanut"
+     ],
+     "price": 341
+    },
+    {
+     "name": "Mysore Masala Dosa",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [],
+     "price": 409
+    },
+    {
+     "name": "Medu Vada",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 409
+    }
+   ]
+  },
+  {
+   "name": "Sweet House 6",
+   "cuisine": "Healthy",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Sprouts Chaat",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 405
+    },
+    {
+     "name": "Paneer Tikka Salad",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 338
+    },
+    {
+     "name": "Grilled Chicken Bowl",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 270
+    },
+    {
+     "name": "Quinoa Salad",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [
+      "tree_nut"
+     ],
+     "price": 405
+    },
+    {
+     "name": "Millet Khichdi",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 338
+    }
+   ]
+  },
+  {
+   "name": "Biryani Cafe 72",
+   "cuisine": "Seafood",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Crab Masala",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "shellfish"
+     ],
+     "price": 395
+    },
+    {
+     "name": "Veg Thali",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 494
+    },
+    {
+     "name": "Fish Fry",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 592
+    },
+    {
+     "name": "Prawn Curry",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "shellfish"
+     ],
+     "price": 592
+    }
+   ]
+  }
+ ],
+ "Pune": [
+  {
+   "name": "Masala Kitchen 17",
+   "cuisine": "North Indian",
+   "rating": 4.7,
+   "dishes": [
+    {
+     "name": "Aloo Paratha",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "dairy"
+     ],
+     "price": 343
+    },
+    {
+     "name": "Chole Bhature",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten"
+     ],
+     "price": 343
+    },
+    {
+     "name": "Rogan Josh",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [],
+     "price": 343
+    },
+    {
+     "name": "Jeera Rice",
+     "veg": "veg",
+     "jain": true,
+     "allergens": [],
+     "price": 286
+    },
+    {
+     "name": "Dal Makhani",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy"
+     ],
+     "price": 286
+    }
+   ]
+  },
+  {
+   "name": "Grill Cafe 59",
+   "cuisine": "Chinese",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Schezwan Fried Rice",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "soy"
+     ],
+     "price": 184
+    },
+    {
+     "name": "Egg Fried Rice",
+     "veg": "egg",
+     "jain": false,
+     "allergens": [
+      "egg",
+      "soy"
+     ],
+     "price": 231
+    },
+    {
+     "name": "Chilli Paneer",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "dairy",
+      "soy"
+     ],
+     "price": 277
+    },
+    {
+     "name": "Veg Hakka Noodles",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "soy"
+     ],
+     "price": 184
+    },
+    {
+     "name": "Kung Pao Chicken",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "peanut",
+      "soy"
+     ],
+     "price": 231
+    }
+   ]
+  },
+  {
+   "name": "Green Cafe 77",
+   "cuisine": "Street Food",
+   "rating": 4.6,
+   "dishes": [
+    {
+     "name": "Vada Pav",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "peanut"
+     ],
+     "price": 143
+    },
+    {
+     "name": "Chicken Kathi Roll",
+     "veg": "nonveg",
+     "jain": false,
+     "allergens": [
+      "gluten",
+      "egg"
+     ],
+     "price": 171
+    },
+    {
+     "name": "Bhel Puri",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "peanut"
+     ],
+     "price": 114
+    },
+    {
+     "name": "Dabeli",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "peanut",
+      "gluten"
+     ],
+     "price": 114
+    },
+    {
+     "name": "Pani Puri",
+     "veg": "veg",
+     "jain": false,
+     "allergens": [
+      "gluten"
+     ],
+     "price": 143
+    }
+   ]
+  }
+ ]
+}
