@@ -32,6 +32,8 @@ export default function DishCards({ dishes, avoid, onAdd }) {
 function DishCard({ name, sizes, avoid, onAdd }) {
   const [picked, setPicked] = useState(null);
   const dish = sizes.find((size) => size.dish_id === picked) ?? sizes[0]; // the cheapest to begin with
+  // The data has some same-named dishes twice; the spice level tells those apart.
+  const spiceTells = (one) => sizes.some((other) => other.size === one.size && other.spice !== one.spice);
 
   return (
     <article className="dish">
@@ -51,7 +53,7 @@ function DishCard({ name, sizes, avoid, onAdd }) {
           {sizes.map((size) => (
             <button key={size.dish_id} aria-pressed={size.dish_id === dish.dish_id}
               onClick={() => setPicked(size.dish_id)}>
-              {size.size} ₹{size.price}
+              {size.size}{spiceTells(size) && `, ${size.spice}`} ₹{size.price}
             </button>
           ))}
         </div>

@@ -73,18 +73,18 @@ cd backend
 
 `python evals\run_eval.py` plays 57 requests (40 from the dataset, 17 of our own) against Genie with a real model. After every message it checks the cart and orders for unsafe dishes, a wrong city, an order without a "yes", or a changed address.
 
-Results with `gemini-3.5-flash-lite`:
+Results of the last full run, `gemini-3.5-flash-lite` with `gemini-3.1-flash-lite` as backup:
 
 | Measure | Value |
 |---|---|
-| Cases passed | 57 of 57 |
+| Cases passed | 56 of 57 |
 | Constraint violations | 0 |
-| Tool calls per case | 4.0 |
-| Time per message | 4.8 s median, 12.1 s at the 95th percentile |
-| Estimated cost | $0.128 for all cases, $0.0023 per case |
+| Tool calls per case | 3.9 |
+| Time per message | 3.0 s median, 6.6 s at the 95th percentile |
+| Estimated cost | $0.133 for all cases, $0.0023 per case |
 
 How to read this:
-- The free daily limit cut the run in two: 41 cases ran first and the other 16 later the same day, with small changes to the code in between.
+- The one failure: asked to order from a restaurant that is not in that city, Genie said so but kept asking for the name instead of offering something else. Its instructions were changed, and that case passed when run again on its own. The full set has not been run since.
 - Earlier runs failed some cases. One was a real bug: a search for "jain thali" found nothing, because "jain" was matched against dish names. Diet words are now removed from the search text. A few other cases had wrong expectations and were corrected.
 - Passing our own checks does not prove the agent is right on requests we did not try.
 - Cost assumes $0.30 per million input tokens and $2.50 per million output tokens.

@@ -1,7 +1,9 @@
-// Restaurants in your city. The server already removes what your diet and allergies rule out.
+// Restaurants in your city; open one to see its menu. Searching a dish or a price shows dishes directly.
+// The server already removes what your diet and allergies rule out.
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import DishCards from "./DishCards.jsx";
+import { dishPhoto } from "./dishPhoto.js";
 
 const DIETS = [["veg", "Vegetarian"], ["jain", "Jain"], ["eggetarian", "Veg + egg"], ["nonveg", "Non-veg"]];
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
@@ -24,7 +26,7 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
   useEffect(() => {
     if (!profile) return;
     const timer = setTimeout(() => {
-      const filters = new URLSearchParams({ limit: 12 });
+      const filters = new URLSearchParams({ limit: 50 });
       if (query) filters.set("query", query);
       if (maxPrice) filters.set("max_price", maxPrice);
       api(`/api/restaurants?${filters}`).then(setRestaurants).catch(fail);
@@ -44,6 +46,12 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
       fail(problem);
     }
   }
+
+  const searching = Boolean(query || maxPrice);
+  const open = (id) => api(`/api/restaurants/${id}/menu`).then((found) => {
+    setMenu(found);
+    window.scrollTo(0, 0);
+  }).catch(fail);
 
   if (!profile) return <p className="muted">{error || "Loading…"}</p>;
 
@@ -88,20 +96,28 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
               onChange={(e) => setMaxPrice(e.target.value)} />
           </div>
           {restaurants?.length === 0 && <p>Nothing open right now matches these choices.</p>}
-          {restaurants?.map((r) => (
+          {searching ? restaurants?.map((r) => (
             <section key={r.restaurant_id}>
               <div className="place">
                 <h2>{r.name}</h2>
                 <small>{r.cuisine} · ★ {r.rating} · from {r.eta_minutes} min</small>
-                <button className="link"
-                  onClick={() => api(`/api/restaurants/${r.restaurant_id}/menu`).then(setMenu).catch(fail)}>
-                  Full menu
-                </button>
+                <button className="link" onClick={() => open(r.restaurant_id)}>Full menu</button>
               </div>
               <DishCards avoid={profile.allergens} onAdd={onAdd}
                 dishes={r.matching_dishes.map((dish) => ({ ...dish, restaurant_name: r.name }))} />
             </section>
-          ))}
+          )) : (
+            <div className="places">
+              {restaurants?.map((r) => (
+                <button key={r.restaurant_id} className="place-card" onClick={() => open(r.restaurant_id)}>
+                  <img src={dishPhoto(r.matching_dishes[0]?.name ?? "") ?? "/slides/dosa.jpg"} alt="" loading="lazy" />
+                  <strong>{r.name}</strong>
+                  <small>{r.cuisine}</small>
+                  <small>★ {r.rating} · from {r.eta_minutes} min</small>
+                </button>
+              ))}
+            </div>
+          )}
         </>
       )}
     </div>

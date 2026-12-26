@@ -301,3 +301,11 @@ p.error.page { max-width: 1000px; margin: 12px auto 0; padding: 0 16px; }
 
 .credits { margin-top: 24px; }
 .credits a { color: var(--accent); }
+
+/* restaurant cards on the menu page */
+.places { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 8px; }
+.place-card { display: flex; flex-direction: column; gap: 4px; padding: 0 0 12px; overflow: hidden; border-radius: 14px; text-align: left; transition: transform 0.2s, border-color 0.2s; }
+.place-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.place-card img { width: 100%; height: 130px; object-fit: cover; margin-bottom: 6px; }
+.place-card strong, .place-card small { padding: 0 12px; }
+.place-card strong { font: 700 1.05rem var(--serif); }
