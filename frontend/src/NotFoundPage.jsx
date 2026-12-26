@@ -1,5 +1,5 @@
 // Shown for an address that does not exist.
-import { Cravings } from "./HomeSections.jsx";
+import Cravings from "./Cravings.jsx";
 import Logo from "./Logo.jsx";
 
 export default function NotFoundPage({ loggedIn, go }) {

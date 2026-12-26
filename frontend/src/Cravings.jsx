@@ -1,11 +1,9 @@
-// Below the slideshow: dish shortcuts, then a menu the visitor can try.
-import LiveMenu from "./LiveMenu.jsx";
-
+// A row of dish photos; picking one takes you towards ordering.
 const CRAVINGS = [
   ["dosa", "Dosa"], ["biryani", "Biryani"], ["bhature", "Chole Puri"], ["idli", "Idli"], ["jamun", "Gulab Jamun"],
 ];
 
-export function Cravings({ onPick }) {
+export default function Cravings({ onPick }) {
   return (
     <section className="cravings">
       <h2>What are you hungry for?</h2>
@@ -18,14 +16,5 @@ export function Cravings({ onPick }) {
         ))}
       </div>
     </section>
-  );
-}
-
-export default function HomeSections({ onJoin }) {
-  return (
-    <>
-      <Cravings onPick={onJoin} />
-      <LiveMenu onJoin={onJoin} />
-    </>
   );
 }
