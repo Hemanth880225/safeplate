@@ -95,3 +95,15 @@ def test_allergen_spellings_are_understood(client):
 def test_unknown_allergen_or_city_is_refused(client):
     assert client.post("/api/eval/token", json={**PROFILE, "allergens": ["sesame"]}).status_code == 422
     assert client.post("/api/eval/token", json={**PROFILE, "city": "Jaipur"}).status_code == 422
+
+
+def test_recovery_code_resets_password_once(client):
+    code = signup(client).json()["recovery_code"]
+    body = {"email": "asha@example.com", "recovery_code": code.lower(), "password": "brand-new-password"}
+    assert client.post("/api/auth/reset", json={**body, "recovery_code": "0000"}).status_code == 401
+    assert client.post("/api/auth/reset", json={**body, "email": "no@example.com"}).status_code == 401
+    assert client.post("/api/auth/reset", json=body).status_code == 200
+    old = {"email": "asha@example.com", "password": "long-password"}
+    assert client.post("/api/auth/login", json=old).status_code == 401
+    assert client.post("/api/auth/login", json={**old, "password": "brand-new-password"}).status_code == 200
+    assert client.post("/api/auth/reset", json=body).status_code == 401  # the code was used up

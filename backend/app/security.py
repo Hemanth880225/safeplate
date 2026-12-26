@@ -1,5 +1,6 @@
 """Password hashing and login tokens."""
 
+import hashlib
 import logging
 import os
 import secrets
@@ -59,3 +60,15 @@ def read_token(token: str) -> int | None:
         return int(claims["sub"])
     except (jwt.InvalidTokenError, ValueError):
         return None
+
+
+def new_recovery_code() -> str:
+    """64 random bits, written as XXXX-XXXX-XXXX-XXXX."""
+    text = secrets.token_hex(8).upper()
+    return "-".join(text[i:i + 4] for i in range(0, 16, 4))
+
+
+def hash_recovery_code(code: str) -> str:
+    # A fast hash is enough here: the code is random, so it cannot be guessed.
+    clean = "".join(c for c in code.upper() if c.isalnum())
+    return hashlib.sha256(clean.encode()).hexdigest()

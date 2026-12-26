@@ -19,9 +19,23 @@ from .db import Base, engine
 from .deps import CurrentUser, SessionDep
 from .genie.routes import router as genie_router
 from .mcp_server import mcp_endpoint
-from .models import User
-from .schemas import LoginRequest, ProfileData, ProfileResponse, SignupRequest, TokenResponse
-from .security import create_token, hash_password, password_matches
+from .models import RecoveryCode, User
+from .schemas import (
+    AccountResponse,
+    LoginRequest,
+    ProfileData,
+    ProfileResponse,
+    ResetRequest,
+    SignupRequest,
+    TokenResponse,
+)
+from .security import (
+    create_token,
+    hash_password,
+    hash_recovery_code,
+    new_recovery_code,
+    password_matches,
+)
 from .services.errors import OrderError
 from .users import apply_profile, create_user
 
@@ -49,13 +63,32 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+def account_response(session: SessionDep, user: User) -> AccountResponse:
+    """A login token and a new recovery code; any older code stops working."""
+    code = new_recovery_code()
+    session.merge(RecoveryCode(user_id=user.id, code_hash=hash_recovery_code(code)))
+    session.commit()
+    return AccountResponse(token=create_token(user.id), recovery_code=code)
+
+
 @app.post("/api/auth/signup", status_code=201)
-def signup(body: SignupRequest, session: SessionDep) -> TokenResponse:
+def signup(body: SignupRequest, session: SessionDep) -> AccountResponse:
     try:
         user = create_user(session, body.email.lower(), hash_password(body.password), body.profile)
     except IntegrityError:  # the email column is unique
         raise HTTPException(409, "This email is already registered") from None
-    return TokenResponse(token=create_token(user.id))
+    return account_response(session, user)
+
+
+@app.post("/api/auth/reset")
+def reset_password(body: ResetRequest, session: SessionDep) -> AccountResponse:
+    user = session.scalar(select(User).where(User.email == body.email.strip().lower()))
+    saved = session.get(RecoveryCode, user.id) if user else None
+    if not saved or saved.code_hash != hash_recovery_code(body.recovery_code):
+        # One message for both, so nobody can discover who has an account.
+        raise HTTPException(401, "Wrong email or recovery code")
+    user.password_hash = hash_password(body.password)
+    return account_response(session, user)
 
 
 @app.post("/api/auth/login")

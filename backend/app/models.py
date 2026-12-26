@@ -25,6 +25,15 @@ class User(Base):
     profile: Mapped["Profile"] = relationship(back_populates="user", cascade="all, delete-orphan")
 
 
+class RecoveryCode(Base):
+    """For "forgot password". Its own table, so an existing database just gains it."""
+
+    __tablename__ = "recovery_codes"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    code_hash: Mapped[str]
+
+
 class Profile(Base):
     __tablename__ = "profiles"
     __table_args__ = (

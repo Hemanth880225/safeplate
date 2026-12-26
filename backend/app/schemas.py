@@ -85,6 +85,12 @@ class ProfileData(BaseModel):
     _city = field_validator("city")(clean_city)
 
 
+def fits_bcrypt(value: str) -> str:
+    if len(value.encode()) > 72:
+        raise ValueError("password is too long")
+    return value
+
+
 class SignupRequest(BaseModel):
     model_config = ConfigDict(
         json_schema_extra={
@@ -98,12 +104,15 @@ class SignupRequest(BaseModel):
     password: str = Field(min_length=8)
     profile: ProfileData
 
-    @field_validator("password")
-    @classmethod
-    def fits_bcrypt(cls, value: str) -> str:
-        if len(value.encode()) > 72:
-            raise ValueError("password is too long")
-        return value
+    _password = field_validator("password")(fits_bcrypt)
+
+
+class ResetRequest(BaseModel):
+    email: str
+    recovery_code: str
+    password: str = Field(min_length=8)
+
+    _password = field_validator("password")(fits_bcrypt)
 
 
 class LoginRequest(BaseModel):
@@ -117,6 +126,10 @@ class LoginRequest(BaseModel):
 
 class TokenResponse(BaseModel):
     token: str
+
+
+class AccountResponse(TokenResponse):
+    recovery_code: str  # shown to the user once; only its hash is stored
 
 
 class ProfileResponse(BaseModel):
