@@ -89,3 +89,32 @@ aside li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 
   .layout { grid-template-columns: 1fr; }
   .chat { height: 70dvh; }
 }
+
+/* dish cards in the chat */
+.dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 8px 0 16px; }
+.dish { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.dish h3 { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 0.98rem; }
+.dish p { margin: 0; }
+.facts { font-size: 0.85rem; color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.badges span { font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; background: var(--bg); color: var(--muted); }
+.badges .safe { background: #e4f2ea; color: var(--accent); font-weight: 600; }
+.buy { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
+.buy button { border-color: var(--accent); color: var(--accent); font-weight: 700; padding: 6px 16px; }
+.veg-mark { flex: none; width: 14px; height: 14px; margin-top: 3px; border: 2px solid; border-radius: 3px; display: grid; place-items: center; }
+.veg-mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.veg-mark.veg { color: #137a3a; }
+.veg-mark.egg { color: #b7791f; }
+.veg-mark.nonveg { color: #9b2c2c; }
+
+.wide { width: 100%; }
+.progress { display: flex; gap: 4px; width: 100%; }
+.progress span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.progress span.done { background: var(--accent); }
+
+.typing { display: flex; gap: 5px; padding: 8px 4px; }
+.typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: 0.15s; }
+.typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; } }

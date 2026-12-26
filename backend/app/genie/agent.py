@@ -81,6 +81,30 @@ def remember_dishes(chat: Chat, data: object) -> None:
         del chat.seen[next(iter(chat.seen))]
 
 
+MAX_CARDS = 6
+
+
+def collect_cards(cards: dict[str, dict], data: dict) -> None:
+    """Dish details from a search or a menu, for the cards shown under the reply."""
+    restaurants = data.get("restaurants") or ([data] if "dishes" in data else [])
+    for restaurant in restaurants:
+        for dish in restaurant.get("matching_dishes") or restaurant.get("dishes") or []:
+            cards[dish["dish_id"]] = {**dish, "restaurant_name": restaurant["name"]}
+
+
+def pick_cards(cards: dict[str, dict], reply: str) -> list[dict]:
+    """The dishes the reply talks about; if it names none, the first few found."""
+    text = reply.lower()
+    named = [c for c in cards.values()
+             if c["name"].lower() in text and c["restaurant_name"].lower() in text]
+    unique = {}  # menus list the same dish more than once; show the cheapest
+    for card in named or list(cards.values()):
+        key = (card["restaurant_name"], card["name"])
+        if key not in unique or card.get("price", 0) < unique[key].get("price", 0):
+            unique[key] = card
+    return list(unique.values())[:MAX_CARDS]
+
+
 def preview_text(preview: dict, limit: int | None) -> str:
     """Written by code, so the user always sees the true items and total."""
     cart = preview["cart"]
@@ -137,6 +161,7 @@ async def think(client: Client, chat: Chat, message: str) -> AsyncIterator[dict]
     messages = [{"role": "system", "content": system}, *chat.history, {"role": "user", "content": message}]
 
     provider = None
+    cards: dict[str, dict] = {}
     for _ in range(MAX_STEPS):
         try:
             answer, provider = await llm.complete(messages, tools, prefer=provider)
@@ -145,7 +170,10 @@ async def think(client: Client, chat: Chat, message: str) -> AsyncIterator[dict]
             return
         messages.append(answer)
         if not answer.get("tool_calls"):
-            yield {"type": "reply", "text": answer.get("content") or "Sorry, could you say that differently?"}
+            reply = answer.get("content") or "Sorry, could you say that differently?"
+            yield {"type": "reply", "text": reply}
+            if cards:
+                yield {"type": "dishes", "dishes": pick_cards(cards, reply)}
             return
 
         preview = None
@@ -162,6 +190,8 @@ async def think(client: Client, chat: Chat, message: str) -> AsyncIterator[dict]
                     ok, data = False, "The arguments were not valid JSON"
             if ok:
                 remember_dishes(chat, data)
+                if name in ("search_restaurants", "get_menu"):
+                    collect_cards(cards, data)
                 if name == "preview_order":
                     preview = data
                 elif name in ("add_to_cart", "update_cart_item"):

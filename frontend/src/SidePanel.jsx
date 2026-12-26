@@ -9,7 +9,19 @@ const STATUS = {
   CANCELLED: "Cancelled",
 };
 
-export default function SidePanel({ cart, orders, onRemove, onCancel }) {
+const STEPS = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
+
+function Progress({ status }) {
+  const reached = STEPS.indexOf(status);
+  return (
+    <div className="progress" role="progressbar" aria-label="Order progress"
+      aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={reached + 1}>
+      {STEPS.map((step, i) => <span key={step} className={i <= reached ? "done" : ""} />)}
+    </div>
+  );
+}
+
+export default function SidePanel({ cart, orders, onRemove, onCancel, onReview }) {
   return (
     <aside>
       <section className="card">
@@ -28,6 +40,7 @@ export default function SidePanel({ cart, orders, onRemove, onCancel }) {
               ))}
             </ul>
             <p className="total">Total ₹{cart.total}</p>
+            <button className="primary wide" onClick={onReview}>Review order</button>
           </>
         )}
       </section>
@@ -39,6 +52,7 @@ export default function SidePanel({ cart, orders, onRemove, onCancel }) {
               <li key={order.order_id}>
                 <span>#{order.order_id} {order.restaurant_name}, ₹{order.total}</span>
                 <strong>{STATUS[order.status]}</strong>
+                {order.status !== "CANCELLED" && <Progress status={order.status} />}
                 {["PLACED", "ACCEPTED"].includes(order.status) && (
                   <button className="link" onClick={() => onCancel(order.order_id)}>Cancel order</button>
                 )}

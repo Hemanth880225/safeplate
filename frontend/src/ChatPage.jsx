@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, chat } from "./api.js";
+import DishCards from "./DishCards.jsx";
 import SidePanel from "./SidePanel.jsx";
 
 const EXAMPLES = ["Something spicy under ₹300", "A vegetarian dinner without dairy", "Biryani for two"];
@@ -10,6 +11,7 @@ export default function ChatPage({ messages, setMessages }) {
   const [waiting, setWaiting] = useState(false); // a preview is waiting for yes or no
   const [cart, setCart] = useState(null);
   const [orders, setOrders] = useState([]);
+  const [avoid, setAvoid] = useState([]); // the user's allergies, for the badges
   const list = useRef(null);
 
   const add = (from, content) => setMessages((list) => [...list, { from, content }]);
@@ -17,6 +19,7 @@ export default function ChatPage({ messages, setMessages }) {
   function refresh() {
     api("/api/cart").then(setCart).catch(() => {});
     api("/api/orders").then(setOrders).catch(() => {});
+    api("/api/profile").then((profile) => setAvoid(profile.allergens)).catch(() => {});
   }
 
   // Load now, then every 10 seconds so order status moves by itself.
@@ -41,8 +44,9 @@ export default function ChatPage({ messages, setMessages }) {
         if (event.type === "tool") add("step", event.text);
         else if (event.type === "preview") setWaiting(true);
         else if (event.type === "order") setWaiting(false);
+        else if (event.type === "dishes") add("dishes", event.dishes);
         else if (event.text) add(event.type === "reply" ? "genie" : event.type, event.text);
-        if (event.type === "cart" || event.type === "order") refresh();
+        if (["cart", "order", "notice"].includes(event.type)) refresh();
       });
     } catch (problem) {
       add("error", problem.message);
@@ -73,8 +77,11 @@ export default function ChatPage({ messages, setMessages }) {
               </div>
             </div>
           )}
-          {messages.map((m, i) => <p key={i} className={`message ${m.from}`}>{m.content}</p>)}
-          {busy && <p className="message step">Working...</p>}
+          {messages.map((m, i) => m.from === "dishes"
+            ? <DishCards key={i} dishes={m.content} avoid={avoid}
+                onAdd={(dish) => change("/api/cart/items", "POST", { dish_id: dish.dish_id })} />
+            : <p key={i} className={`message ${m.from}`}>{m.content}</p>)}
+          {busy && <p className="typing" role="status" aria-label="Genie is working"><i /><i /><i /></p>}
         </div>
         {waiting && !busy && (
           <div className="confirm">
@@ -88,7 +95,7 @@ export default function ChatPage({ messages, setMessages }) {
           <button className="primary" disabled={busy}>Send</button>
         </form>
       </main>
-      <SidePanel cart={cart} orders={orders}
+      <SidePanel cart={cart} orders={orders} onReview={() => send("show me the order preview")}
         onRemove={(id) => change(`/api/cart/items/${id}`, "PUT", { quantity: 0 })}
         onCancel={(id) => change(`/api/orders/${id}/cancel`, "POST")} />
     </div>

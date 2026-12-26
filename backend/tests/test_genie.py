@@ -166,3 +166,13 @@ def test_allergy_words(message, expected):
 def test_price_limit_ignores_minutes():
     assert rules.price_limit("spicy under ₹300 within 30 minutes") == 300
     assert rules.price_limit("within 30 minutes") is None
+
+
+def test_cards_show_the_dishes_the_reply_names():
+    from app.genie.agent import collect_cards, pick_cards
+
+    cards = {}
+    collect_cards(cards, {"restaurants": [{"name": "Cafe A", "matching_dishes": [
+        {"dish_id": "D1", "name": "Dosa"}, {"dish_id": "D2", "name": "Idli"}]}]})
+    assert [c["dish_id"] for c in pick_cards(cards, "Try the Idli from Cafe A")] == ["D2"]
+    assert len(pick_cards(cards, "Here are some options")) == 2
