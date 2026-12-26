@@ -19,9 +19,9 @@ from starlette.responses import JSONResponse
 from .db import SessionLocal
 from .models import User
 from .security import read_token
-from .services import cart, catalog, orders
+from .services import cart, catalog, history, orders
 from .services.errors import OrderError
-from .services.views import CartView, MenuView, OrderView, PreviewView, RestaurantView, Spice
+from .services.views import CartView, MenuView, OrderView, PreviewView, RestaurantView, Spice, UsualView
 
 INSTRUCTIONS = """Order food from SafePlate.
 1. Find food with search_restaurants or get_menu, then use add_to_cart.
@@ -41,6 +41,10 @@ server = MCPServer("safeplate", instructions=INSTRUCTIONS)
 class SearchView(BaseModel):
     restaurants: list[RestaurantView]
     note: str | None = None  # why the list is empty, if the matching places are closed
+
+
+class UsualResult(BaseModel):
+    usual: UsualView | None  # None: no past order that is still safe
 
 
 def user_id_from(headers) -> int | None:
@@ -119,6 +123,13 @@ def view_cart(ctx: Context) -> CartView:
     """The current cart and total."""
     with as_user(ctx) as (session, profile):
         return cart.view_cart(session, profile)
+
+
+@server.tool(annotations=READ)
+def get_usual_order(ctx: Context) -> UsualResult:
+    """What the user orders most often, for "my usual" or "same as last time"."""
+    with as_user(ctx) as (session, profile):
+        return UsualResult(usual=history.usual_order(session, profile))
 
 
 @server.tool(annotations=CHANGE)

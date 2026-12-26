@@ -8,10 +8,12 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.routing import Route
 
 from .commerce_routes import router as commerce_router
@@ -127,5 +129,23 @@ def eval_token(body: ProfileData, session: SessionDep) -> TokenResponse:
 
 # The web pages, once built with "npm run build". Keep this last: "/" matches everything.
 WEB = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+PAGES = ("/login", "/register", "/reset", "/menu", "/chat", "/profile")  # the addresses in App.jsx
+
+
+def page() -> FileResponse:
+    return FileResponse(WEB / "index.html")
+
+
 if WEB.is_dir():
+    for address in PAGES:  # without this, opening or refreshing one of them gives 404
+        app.get(address, include_in_schema=False)(page)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def missing(request: Request, error: StarletteHTTPException):
+        """A browser asking for an unknown page gets the app's 404 screen; the API stays JSON."""
+        wants_page = "text/html" in request.headers.get("accept", "")
+        if error.status_code == 404 and wants_page and not request.url.path.startswith("/api/"):
+            return FileResponse(WEB / "index.html", status_code=404)
+        return await http_exception_handler(request, error)
+
     app.mount("/", StaticFiles(directory=WEB, html=True))

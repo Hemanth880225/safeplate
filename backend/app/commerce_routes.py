@@ -1,15 +1,21 @@
 """REST addresses for food, cart and orders. Each one only calls a service."""
 
+import asyncio
+import json
+from types import SimpleNamespace
 from typing import Annotated
 
 from fastapi import APIRouter, Query
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from .deps import CurrentUser, SessionDep
-from .services import cart, catalog, orders
-from .services.views import CartView, MenuView, OrderView, PreviewView, RestaurantView, Spice
+from .services import cart, catalog, history, orders
+from .services.views import CartView, MenuView, OrderView, PreviewView, RestaurantView, Spice, UsualView
 
 router = APIRouter(prefix="/api")
+POLL_SECONDS = 3  # how often a live order is checked
 
 
 class AddItem(BaseModel):
@@ -82,8 +88,40 @@ def place(body: PlaceOrder, user: CurrentUser, session: SessionDep) -> OrderView
 
 
 @router.get("/orders", tags=["orders"])
-def history(user: CurrentUser, session: SessionDep) -> list[OrderView]:
+def order_history(user: CurrentUser, session: SessionDep) -> list[OrderView]:
     return orders.list_orders(session, user.profile)
+
+
+@router.get("/orders/usual", tags=["orders"])  # must come before /orders/{order_id}
+def usual(user: CurrentUser, session: SessionDep) -> UsualView | None:
+    return history.usual_order(session, user.profile)
+
+
+@router.get("/orders/{order_id}/events", tags=["orders"])
+def live(order_id: int, user: CurrentUser, session: SessionDep) -> StreamingResponse:
+    """Server-Sent Events: one now, then one each time the status changes, until it ends."""
+    owner = SimpleNamespace(user_id=user.id)  # all that tracking needs to check ownership
+    first = orders.track_order(session, owner, order_id)  # a wrong id fails here, with 404
+
+    def check():
+        try:
+            return orders.track_order(session, owner, order_id)
+        finally:
+            session.close()  # do not hold a database connection while waiting
+
+    async def stream():
+        order, sent = first, None
+        while True:
+            if order.status != sent:
+                sent = order.status
+                data = {"order_id": order.order_id, "status": sent, "restaurant_name": order.restaurant_name}
+                yield f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
+            if sent in ("DELIVERED", "CANCELLED"):
+                return
+            await asyncio.sleep(POLL_SECONDS)
+            order = await run_in_threadpool(check)
+
+    return StreamingResponse(stream(), media_type="text/event-stream")
 
 
 @router.get("/orders/{order_id}", tags=["orders"])

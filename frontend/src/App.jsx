@@ -1,30 +1,57 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getToken, session, setToken } from "./api.js";
 import AuthPage from "./AuthPage.jsx";
 import ChatPage from "./ChatPage.jsx";
 import HomePage from "./HomePage.jsx";
 import Logo from "./Logo.jsx";
+import NotFoundPage from "./NotFoundPage.jsx";
 import ProfilePage from "./ProfilePage.jsx";
+
+// Each screen has its own address. The server sends the app for all of them (see main.py).
+const AUTH_PATHS = { login: "/login", signup: "/register", reset: "/reset" };
 
 export default function App() {
   const [token, setTokenState] = useState(getToken());
-  const [page, setPage] = useState("chat");
-  const [authMode, setAuthMode] = useState(null); // null shows the home page
+  const [path, setPath] = useState(window.location.pathname);
   const [messages, setMessages] = useState([]); // kept here so switching pages keeps the chat
+
+  function go(to, replace = false) {
+    window.history[replace ? "replaceState" : "pushState"](null, "", to);
+    setPath(to);
+  }
+
+  // The browser's Back and Forward buttons.
+  useEffect(() => {
+    const sync = () => setPath(window.location.pathname);
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  const mode = Object.keys(AUTH_PATHS).find((key) => AUTH_PATHS[key] === path);
+  // An address that does not fit whether you are logged in is replaced by one that does.
+  const known = ["/", "/menu", "/chat", "/profile", ...Object.values(AUTH_PATHS)].includes(path);
+  const allowed = !known || (token ? ["/menu", "/chat", "/profile"].includes(path) : path === "/" || Boolean(mode));
+  useEffect(() => {
+    if (!allowed) go(token ? "/menu" : "/login", true);
+  }, [allowed, token]);
 
   function login(newToken) {
     setToken(newToken);
     setTokenState(newToken);
     setMessages([]);
-    setPage("chat");
+    go(newToken ? "/menu" : "/");
   }
 
   session.onExpired = () => login(null);
 
+  if (!known) return <NotFoundPage loggedIn={Boolean(token)} go={go} />;
+  if (!allowed) return null; // for the instant before the redirect
+
   if (!token) {
-    return authMode
-      ? <AuthPage startMode={authMode} onLogin={login} onHome={() => setAuthMode(null)} />
-      : <HomePage onStart={setAuthMode} />;
+    const open = (next) => go(AUTH_PATHS[next]);
+    return mode
+      ? <AuthPage mode={mode} onMode={open} onLogin={login} onHome={() => go("/")} />
+      : <HomePage onStart={open} />;
   }
 
   return (
@@ -32,12 +59,15 @@ export default function App() {
       <header>
         <Logo />
         <nav>
-          <button aria-pressed={page === "chat"} onClick={() => setPage("chat")}>Order</button>
-          <button aria-pressed={page === "profile"} onClick={() => setPage("profile")}>Profile</button>
+          <button aria-pressed={path === "/menu"} onClick={() => go("/menu")}>Menu</button>
+          <button aria-pressed={path === "/chat"} onClick={() => go("/chat")}>Ask Genie</button>
+          <button aria-pressed={path === "/profile"} onClick={() => go("/profile")}>Profile</button>
           <button onClick={() => login(null)}>Log out</button>
         </nav>
       </header>
-      {page === "chat" ? <ChatPage messages={messages} setMessages={setMessages} /> : <ProfilePage />}
+      {path === "/profile"
+        ? <ProfilePage />
+        : <ChatPage view={path} go={go} messages={messages} setMessages={setMessages} />}
     </>
   );
 }

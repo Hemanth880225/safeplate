@@ -75,3 +75,12 @@ class OrderView(BaseModel):
     total: int
     address: str
     created_at: datetime
+
+
+class UsualView(BaseModel):
+    restaurant_id: str
+    restaurant_name: str
+    items: list[LineView]
+    total: int  # at today's prices
+    times_ordered: int
+    is_open: bool

@@ -15,7 +15,7 @@ export default function Slideshow() {
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused) return;
     const timer = setTimeout(() => setCurrent((current + 1) % SLIDES.length), SECONDS * 1000);
     return () => clearTimeout(timer);
   }, [current, paused]);
@@ -32,11 +32,6 @@ export default function Slideshow() {
           <img src={`/slides/${file}.jpg`} alt={dish} />
         </div>
       ))}
-      <div className="dots">
-        {SLIDES.map(([file], i) => (
-          <button key={file} aria-label={`Slide ${i + 1}`} aria-pressed={i === current} onClick={() => setCurrent(i)} />
-        ))}
-      </div>
     </div>
   );
 }

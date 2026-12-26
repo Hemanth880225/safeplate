@@ -36,6 +36,15 @@ export async function api(path, method = "GET", body) {
 // The chat reply arrives as a stream of events; call onEvent for each one.
 export async function chat(message, onEvent) {
   const response = await request("/api/chat", { method: "POST", body: JSON.stringify({ message }) });
+  await readEvents(response, onEvent);
+}
+
+// Status changes of one order, pushed by the server as they happen.
+export async function watchOrder(orderId, onEvent, signal) {
+  await readEvents(await request(`/api/orders/${orderId}/events`, { signal }), onEvent);
+}
+
+async function readEvents(response, onEvent) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";

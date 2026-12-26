@@ -52,6 +52,8 @@ Over MCP, an outside assistant does call `place_order` itself. The server still 
 - **Stateless MCP.** No server-side session, so restarts do not matter.
 - **Order status from the order's age.** A simulator that survives restarts without a background job.
 - **Six exchanges of memory.** Keeps each request small.
+- **"Your usual" by counting.** The most frequent past basket that is still safe. No AI guesswork.
+- **Live status over SSE.** The server pushes each change to the chat, one direction being all it needs.
 
 ## Where to look
 

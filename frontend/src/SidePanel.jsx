@@ -1,6 +1,6 @@
 // The live cart, and the status of recent orders.
 
-const STATUS = {
+export const STATUS = {
   PLACED: "Order placed",
   ACCEPTED: "Restaurant accepted",
   PREPARING: "Being cooked",

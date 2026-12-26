@@ -1,17 +1,20 @@
 """Cart, order and safety rules, on a tiny hand-made catalogue."""
 
+import json
 from datetime import datetime, time, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app import commerce_routes
 from app.db import Base, make_engine
 from app.deps import get_session
 from app.main import app
 from app.models import Confirmation, Dish, Order, Restaurant, utc_now
 from app.schemas import ProfileData
-from app.services import cart, catalog, delivery, orders
+from app.security import create_token
+from app.services import cart, catalog, delivery, history, orders
 from app.services.errors import NotFound, OrderError
 from app.users import create_user
 
@@ -288,3 +291,41 @@ def test_diet_words_are_not_searched_as_dish_names():
     assert name_words("Jain gluten free food") == []
     assert name_words("veg biryani") == ["veg", "biryani"]
     assert name_words("sugar-free dessert") == ["dessert"]
+
+
+def test_usual_is_the_most_frequent_basket_that_is_still_safe(session):
+    profile = person(session, allergens=[])
+    assert history.usual_order(session, profile) is None
+    for dish_id in ["PEANUT", "PEANUT", "SAFE"]:
+        ordered(session, profile, dish_id)
+    usual = history.usual_order(session, profile)
+    assert [i.dish_id for i in usual.items] == ["PEANUT"] and usual.times_ordered == 2
+
+    profile.allergens = ["peanut"]  # a new allergy must remove it from "usual"
+    session.commit()
+    assert [i.dish_id for i in history.usual_order(session, profile).items] == ["SAFE"]
+
+
+def test_live_events_follow_an_order_to_delivery(engine, monkeypatch):
+    def test_session():
+        with Session(engine) as s:
+            yield s
+
+    monkeypatch.setattr(orders, "STEP_SECONDS", 1)
+    monkeypatch.setattr(commerce_routes, "POLL_SECONDS", 0.2)
+    app.dependency_overrides[get_session] = test_session
+    try:
+        api = TestClient(app)
+        with Session(engine) as s:
+            profile = person(s)
+            order_id = ordered(s, profile).order_id
+            mine = {"Authorization": f"Bearer {create_token(profile.user_id)}"}
+            other = {"Authorization": f"Bearer {create_token(person(s, 'b@example.test').user_id)}"}
+
+        assert api.get(f"/api/orders/{order_id}/events", headers=other).status_code == 404
+        text = api.get(f"/api/orders/{order_id}/events", headers=mine).text
+        statuses = [json.loads(line[6:])["status"] for line in text.splitlines() if line.startswith("data: ")]
+        assert statuses[0] == "PLACED" and statuses[-1] == "DELIVERED"
+        assert api.get("/api/orders/usual", headers=mine).json()["restaurant_id"] == "R1"
+    finally:
+        app.dependency_overrides.clear()

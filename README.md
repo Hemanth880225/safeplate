@@ -56,6 +56,7 @@ To try it by hand, run `npx @modelcontextprotocol/inspector`, choose Streamable 
 | `preview_order` | total, address and a confirmation id (5 minutes) |
 | `place_order` | needs that confirmation id |
 | `track_order`, `cancel_order` | status; cancel before cooking starts |
+| `get_usual_order` | what you order most often, if it is still safe for you |
 
 ## Tests
 
@@ -64,7 +65,7 @@ cd backend
 ..\.venv\Scripts\python -m pytest
 ```
 
-63 tests. They use a temporary database and never call a paid AI.
+66 tests. They use a temporary database and never call a paid AI.
 
 ## Evaluation
 

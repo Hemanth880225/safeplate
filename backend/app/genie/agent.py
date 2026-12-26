@@ -29,6 +29,8 @@ SYSTEM = """You are Genie, a food ordering assistant for SafePlate.
 - search_restaurants already returns dish ids, prices and delivery times. Do not call get_menu
   unless the user asks for a restaurant's menu or no result fits.
 - When the user has chosen, or asked you to order, add to the cart and call preview_order.
+- For "my usual" or "same as last time", call get_usual_order, add each of its items with
+  add_to_cart, then call preview_order. If there is none, or it is closed, say so.
 - You cannot place orders. The app does that after the user says yes.
 - The tools already remove dishes unsafe for the user. If nothing is left, say so and offer
   an alternative.
@@ -44,6 +46,7 @@ STEP_TEXT = {
     "add_to_cart": "Adding to your cart",
     "update_cart_item": "Updating your cart",
     "view_cart": "Checking your cart",
+    "get_usual_order": "Looking at your past orders",
     "preview_order": "Preparing your order preview",
     "place_order": "Placing your order",
     "track_order": "Tracking your order",
