@@ -37,7 +37,7 @@ def main() -> None:
         print("In Neon: Connect, then Show password, then Copy. Then run this again.")
         return
     save(url)
-    print("Saved to .env. You can tell Claude it is done.")
+    print("Saved to .env.")
 
 
 if __name__ == "__main__":
