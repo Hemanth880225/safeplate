@@ -14,6 +14,8 @@ Order food by chatting, with your allergies and diet checked in code. Built for 
 
 How the parts fit, and why, is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+The web app also has a cart page (review, then confirm; no payment is taken), an About page, and an optional name and photo on the profile.
+
 ## Run it (Windows)
 
 Double-click `run.bat`. It installs what is needed, builds the web app, loads the dataset and opens http://127.0.0.1:8000/. You need Python 3.13 and Node 24.
@@ -93,6 +95,7 @@ The details of every case are in `evals/results.json`.
 
 - `data/twiggy_genie_v1/` is the organisers' dataset.
 - Home page photos are from Pexels; sources are in `frontend/public/slides/README.txt`.
+- Dish photos are from Pexels, matched by dish name and illustrative only; sources are in `frontend/public/dishes/README.txt`.
 
 ## Known limits
 

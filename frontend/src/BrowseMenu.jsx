@@ -67,7 +67,7 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
         {profile.allergens.length
           ? `Hiding dishes with ${profile.allergens.join(", ").replaceAll("_", " ")}. `
           : "No allergies saved. "}
-        Diet and city are saved to your profile.
+        Diet and city are saved to your profile. Photos show the kind of dish, not the exact plate.
       </p>
       {error && <p className="error" role="alert">{error}</p>}
 

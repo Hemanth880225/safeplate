@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
+import { Avatar } from "./Header.jsx";
+import { shrinkPhoto } from "./photo.js";
 import ProfileFields, { toProfileBody } from "./ProfileFields.jsx";
 
-export default function ProfilePage() {
+export default function ProfilePage({ me, onMe }) {
   const [profile, setProfile] = useState(null);
   const [note, setNote] = useState("");
 
@@ -11,10 +13,34 @@ export default function ProfilePage() {
     api("/api/profile").then(setProfile).catch((e) => setNote(e.message));
   }, []);
 
+  const [name, setName] = useState(me.name);
+  useEffect(() => setName(me.name), [me.name]); // it can arrive after the page opens
+
+  async function changePhoto(image) {
+    try {
+      onMe(await api("/api/me", "PUT", { name, image }));
+      setNote(image ? "Photo saved." : "Photo removed.");
+    } catch (problem) {
+      setNote(problem.message);
+    }
+  }
+
+  async function pick(event) {
+    const file = event.target.files[0];
+    event.target.value = ""; // so the same file can be picked again
+    if (!file) return;
+    try {
+      await changePhoto(await shrinkPhoto(file));
+    } catch {
+      setNote("That file is not a picture this browser can open.");
+    }
+  }
+
   async function save(event) {
     event.preventDefault();
     try {
       setProfile(await api("/api/profile", "PUT", toProfileBody(profile)));
+      onMe(await api("/api/me", "PUT", { name, image: me.image }));
       setNote("Saved.");
     } catch (problem) {
       setNote(problem.message);
@@ -25,8 +51,26 @@ export default function ProfilePage() {
 
   return (
     <main className="card">
-      <h2>My profile</h2>
+      <div className="profile-head">
+        <Avatar photo={me.image} large />
+        <div>
+          <h2>{me.name || "My profile"}</h2>
+          <small>{profile.email}</small>
+          <div className="photo-actions">
+            <label className="file">
+              {me.image ? "Change photo" : "Add photo"}
+              <input type="file" accept="image/*" onChange={pick} />
+            </label>
+            {me.image && <button type="button" className="link" onClick={() => changePhoto(null)}>Remove</button>}
+          </div>
+        </div>
+      </div>
       <form onSubmit={save}>
+        <label>
+          Name
+          <input value={name} maxLength={60} autoComplete="name"
+            onChange={(e) => { setName(e.target.value); setNote(""); }} />
+        </label>
         <ProfileFields profile={profile} onChange={(p) => { setProfile(p); setNote(""); }} />
         {note && <p role="status">{note}</p>}
         <button className="primary">Save</button>

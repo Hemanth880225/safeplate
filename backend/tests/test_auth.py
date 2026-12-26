@@ -29,8 +29,8 @@ def client(engine):
     app.dependency_overrides.clear()
 
 
-def signup(client, email="asha@example.com", password="long-password", **changes):
-    body = {"email": email, "password": password, "profile": {**PROFILE, **changes}}
+def signup(client, email="asha@example.com", password="long-password", name="", **changes):
+    body = {"name": name, "email": email, "password": password, "profile": {**PROFILE, **changes}}
     return client.post("/api/auth/signup", json=body)
 
 

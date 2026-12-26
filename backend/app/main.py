@@ -21,10 +21,11 @@ from .db import Base, engine
 from .deps import CurrentUser, SessionDep
 from .genie.routes import router as genie_router
 from .mcp_server import mcp_endpoint
-from .models import RecoveryCode, User
+from .models import Identity, RecoveryCode, User
 from .schemas import (
     AccountResponse,
     LoginRequest,
+    Me,
     ProfileData,
     ProfileResponse,
     ResetRequest,
@@ -79,6 +80,8 @@ def signup(body: SignupRequest, session: SessionDep) -> AccountResponse:
         user = create_user(session, body.email.lower(), hash_password(body.password), body.profile)
     except IntegrityError:  # the email column is unique
         raise HTTPException(409, "This email is already registered") from None
+    if name := " ".join(body.name.split()):
+        session.add(Identity(user_id=user.id, name=name))
     return account_response(session, user)
 
 
@@ -120,6 +123,19 @@ def update_profile(body: ProfileData, user: CurrentUser, session: SessionDep) ->
     return profile_response(user)
 
 
+@app.get("/api/me")
+def read_me(user: CurrentUser, session: SessionDep) -> Me:
+    saved = session.get(Identity, user.id)
+    return Me(name=saved.name, image=saved.image) if saved else Me()
+
+
+@app.put("/api/me")
+def save_me(body: Me, user: CurrentUser, session: SessionDep) -> Me:
+    session.merge(Identity(user_id=user.id, name=body.name, image=body.image))
+    session.commit()
+    return body
+
+
 @app.post("/api/eval/token")
 def eval_token(body: ProfileData, session: SessionDep) -> TokenResponse:
     """Required by the competition: a fresh test user with the given profile. No login."""
@@ -129,7 +145,7 @@ def eval_token(body: ProfileData, session: SessionDep) -> TokenResponse:
 
 # The web pages, once built with "npm run build". Keep this last: "/" matches everything.
 WEB = Path(__file__).resolve().parents[2] / "frontend" / "dist"
-PAGES = ("/login", "/register", "/reset", "/menu", "/chat", "/profile")  # the addresses in App.jsx
+PAGES = ("/about", "/login", "/register", "/reset", "/menu", "/chat", "/cart", "/profile")  # the addresses in App.jsx
 
 
 def page() -> FileResponse:

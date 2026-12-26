@@ -21,7 +21,28 @@ function Progress({ status }) {
   );
 }
 
-export default function SidePanel({ cart, orders, onRemove, onCancel, onReview }) {
+export function Orders({ orders, onCancel }) {
+  if (orders.length === 0) return null;
+  return (
+    <section className="card">
+      <h2>My orders</h2>
+      <ul>
+        {orders.slice(0, 3).map((order) => (
+          <li key={order.order_id}>
+            <span>#{order.order_id} {order.restaurant_name}, ₹{order.total}</span>
+            <strong>{STATUS[order.status]}</strong>
+            {order.status !== "CANCELLED" && <Progress status={order.status} />}
+            {["PLACED", "ACCEPTED"].includes(order.status) && (
+              <button className="link" onClick={() => onCancel(order.order_id)}>Cancel order</button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default function SidePanel({ cart, orders, onRemove, onCancel, onCheckout }) {
   return (
     <aside>
       <section className="card">
@@ -40,27 +61,11 @@ export default function SidePanel({ cart, orders, onRemove, onCancel, onReview }
               ))}
             </ul>
             <p className="total">Total ₹{cart.total}</p>
-            <button className="primary wide" onClick={onReview}>Review order</button>
+            <button className="primary wide" onClick={onCheckout}>Go to cart</button>
           </>
         )}
       </section>
-      {orders.length > 0 && (
-        <section className="card">
-          <h2>My orders</h2>
-          <ul>
-            {orders.slice(0, 3).map((order) => (
-              <li key={order.order_id}>
-                <span>#{order.order_id} {order.restaurant_name}, ₹{order.total}</span>
-                <strong>{STATUS[order.status]}</strong>
-                {order.status !== "CANCELLED" && <Progress status={order.status} />}
-                {["PLACED", "ACCEPTED"].includes(order.status) && (
-                  <button className="link" onClick={() => onCancel(order.order_id)}>Cancel order</button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <Orders orders={orders} onCancel={onCancel} />
     </aside>
   );
 }

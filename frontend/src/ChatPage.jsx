@@ -1,13 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { api, chat, watchOrder } from "./api.js";
 import BrowseMenu from "./BrowseMenu.jsx";
+import CartPage from "./CartPage.jsx";
 import DishCards from "./DishCards.jsx";
 import SidePanel, { STATUS } from "./SidePanel.jsx";
 
-const EXAMPLES = ["Something spicy under ₹300", "A vegetarian dinner without dairy", "Biryani for two"];
+// Photo, what the button says.
+const EXAMPLES = [
+  ["dosa", "Something spicy under ₹300"],
+  ["idli", "A light South Indian meal"],
+  ["biryani", "Biryani for two"],
+  ["jamun", "Something sweet after dinner"],
+];
 
-// The menu and the chat share the cart panel, so both live here.
-export default function ChatPage({ view, go, messages, setMessages }) {
+// The menu, chat and cart pages share the cart and orders, so all three live here.
+export default function ChatPage({ view, go, messages, setMessages, onCart }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false); // a preview is waiting for yes or no
@@ -26,6 +33,10 @@ export default function ChatPage({ view, go, messages, setMessages }) {
     api("/api/orders/usual").then(setUsual).catch(() => {});
     api("/api/profile").then((profile) => setAvoid(profile.allergens)).catch(() => {});
   }
+
+  useEffect(() => {
+    if (cart) onCart(cart); // for the count in the top bar
+  }, [cart]);
 
   // Load now, then every 10 seconds so order status moves by itself.
   useEffect(() => {
@@ -56,7 +67,8 @@ export default function ChatPage({ view, go, messages, setMessages }) {
   }, []);
 
   useEffect(() => {
-    if (list.current) list.current.scrollTop = list.current.scrollHeight;
+    // The welcome screen starts at the top; a conversation follows its newest message.
+    if (list.current) list.current.scrollTop = messages.length ? list.current.scrollHeight : 0;
   }, [messages, view]);
 
   async function send(message) {
@@ -95,6 +107,18 @@ export default function ChatPage({ view, go, messages, setMessages }) {
     refresh();
   }
 
+  const setQuantity = (id, quantity) => change(`/api/cart/items/${id}`, "PUT", { quantity });
+  const cancel = (id) => change(`/api/orders/${id}/cancel`, "POST");
+
+  if (view === "/cart") {
+    return (
+      <>
+        {problem && <p className="error page" role="alert">{problem}</p>}
+        <CartPage cart={cart} orders={orders} go={go} onPlaced={refresh} onCancel={cancel} onQuantity={setQuantity} />
+      </>
+    );
+  }
+
   return (
     <div className="layout">
       {view === "/menu" ? (
@@ -105,17 +129,29 @@ export default function ChatPage({ view, go, messages, setMessages }) {
         </main>
       ) : (
       <main className="card chat">
+        <div className="genie-head">
+          <span aria-hidden="true">✦</span>
+          <div>
+            <h1>Genie</h1>
+            <small>Checks your allergies and asks before it orders</small>
+          </div>
+        </div>
         <div className="messages" aria-live="polite" ref={list}>
           {messages.length === 0 && (
-            <div className="muted">
-              <p>Tell me what you feel like eating. For example:</p>
-              <div className="chips">
-                {usual?.is_open && (
-                  <button onClick={() => send("Order my usual")}>
-                    Your usual: {usual.items.map((i) => i.name).join(", ")} from {usual.restaurant_name}
+            <div className="welcome">
+              <h2>What would you like to eat?</h2>
+              <p className="muted">Say it in your own words, or start with one of these.</p>
+              {usual?.is_open && (
+                <button className="usual" onClick={() => send("Order my usual")}>
+                  Your usual: {usual.items.map((i) => i.name).join(", ")} from {usual.restaurant_name}
+                </button>
+              )}
+              <div className="ideas">
+                {EXAMPLES.map(([photo, example]) => (
+                  <button key={example} onClick={() => send(example)}>
+                    <img src={`/slides/${photo}.jpg`} alt="" />{example}
                   </button>
-                )}
-                {EXAMPLES.map((example) => <button key={example} onClick={() => send(example)}>{example}</button>)}
+                ))}
               </div>
             </div>
           )}
@@ -132,15 +168,14 @@ export default function ChatPage({ view, go, messages, setMessages }) {
           </div>
         )}
         <form className="composer" onSubmit={(e) => { e.preventDefault(); send(text); }}>
-          <input value={text} maxLength={1000} placeholder="Type your order"
+          <input value={text} maxLength={1000} placeholder="What do you feel like eating?"
             aria-label="Message to Genie" onChange={(e) => setText(e.target.value)} />
           <button className="primary" disabled={busy}>Send</button>
         </form>
       </main>
       )}
-      <SidePanel cart={cart} orders={orders} onReview={() => { go("/chat"); send("show me the order preview"); }}
-        onRemove={(id) => change(`/api/cart/items/${id}`, "PUT", { quantity: 0 })}
-        onCancel={(id) => change(`/api/orders/${id}/cancel`, "POST")} />
+      <SidePanel cart={cart} orders={orders} onCheckout={() => go("/cart")}
+        onRemove={(id) => setQuantity(id, 0)} onCancel={cancel} />
     </div>
   );
 }

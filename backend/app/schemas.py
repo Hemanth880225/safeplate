@@ -1,5 +1,6 @@
 """What the API accepts and returns. Pydantic rejects anything else with status 422."""
 
+from base64 import b64decode
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, field_validator
@@ -100,6 +101,7 @@ class SignupRequest(BaseModel):
         }
     )
 
+    name: str = Field(default="", max_length=60)  # optional
     email: EmailStr
     password: str = Field(min_length=8)
     profile: ProfileData
@@ -141,3 +143,30 @@ class ProfileResponse(BaseModel):
     budget: int | None
     lat: float
     lng: float
+
+
+class Me(BaseModel):
+    """What the app shows about you. Neither field affects ordering."""
+
+    name: str = Field(default="", max_length=60)
+    image: str | None = Field(default=None, max_length=80_000)  # None removes the photo
+
+    @field_validator("name")
+    @classmethod
+    def tidy(cls, value: str) -> str:
+        return " ".join(value.split())
+
+    @field_validator("image")
+    @classmethod
+    def only_a_jpeg(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        prefix = "data:image/jpeg;base64,"
+        try:
+            content = b64decode(value.removeprefix(prefix), validate=True)
+        except ValueError:
+            content = b""
+        # Check the file's first bytes too: the label alone proves nothing.
+        if not value.startswith(prefix) or not content.startswith(b"\xff\xd8\xff"):
+            raise ValueError("send a JPEG picture")
+        return value

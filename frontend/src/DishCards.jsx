@@ -1,5 +1,6 @@
 // Dishes Genie found, with what matters for safety on each card.
 
+import { dishPhoto } from "./dishPhoto.js";
 import { foodArt } from "./foodArt.js";
 
 const VEG_LABEL = { veg: "Vegetarian", egg: "Contains egg", nonveg: "Non-vegetarian" };
@@ -10,9 +11,7 @@ export default function DishCards({ dishes, avoid, onAdd }) {
     <div className="dishes">
       {dishes.map((dish) => (
         <article key={dish.dish_id} className="dish">
-          <div className="art" style={{ background: foodArt(dish.name).tint }} aria-hidden="true">
-            {foodArt(dish.name).icon}
-          </div>
+          <DishPicture name={dish.name} />
           <h3>
             <span className={`veg-mark ${dish.veg_type}`} role="img" aria-label={VEG_LABEL[dish.veg_type]} />
             {dish.name}
@@ -31,4 +30,11 @@ export default function DishCards({ dishes, avoid, onAdd }) {
       ))}
     </div>
   );
+}
+
+function DishPicture({ name }) {
+  const photo = dishPhoto(name);
+  if (photo) return <img className="art" src={photo} alt="" loading="lazy" />;
+  const { icon, tint } = foodArt(name);
+  return <div className="art" style={{ background: tint }} aria-hidden="true">{icon}</div>;
 }

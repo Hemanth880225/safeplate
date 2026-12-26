@@ -28,6 +28,7 @@ function Frame({ onHome, children }) {
 }
 
 export default function AuthPage({ mode, onMode, onLogin, onHome }) {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -48,7 +49,7 @@ export default function AuthPage({ mode, onMode, onLogin, onHome }) {
     setBusy(true);
     try {
       const body = { email, password };
-      if (mode === "signup") body.profile = toProfileBody(profile);
+      if (mode === "signup") Object.assign(body, { name, profile: toProfileBody(profile) });
       if (mode === "reset") body.recovery_code = code;
       const result = await api(`/api/auth/${mode}`, "POST", body);
       if (result.recovery_code) setAccount(result); // show the code before going on
@@ -79,6 +80,12 @@ export default function AuthPage({ mode, onMode, onLogin, onHome }) {
         {mode === "reset" && <>Remembered it? <button className="link" onClick={() => onMode("login")}>Back to log in</button></>}
       </p>
       <form onSubmit={submit}>
+        {mode === "signup" && (
+          <label>
+            Name (optional)
+            <input value={name} maxLength={60} autoComplete="name" onChange={(e) => setName(e.target.value)} />
+          </label>
+        )}
         <label>
           Email
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />

@@ -34,6 +34,19 @@ class RecoveryCode(Base):
     code_hash: Mapped[str]
 
 
+class Identity(Base):
+    """The name and photo a user chose to show. Its own table, so an existing database just gains it.
+
+    The photo is a small JPEG kept here because free hosting loses files on restart.
+    """
+
+    __tablename__ = "identities"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    name: Mapped[str] = mapped_column(String(60), default="")
+    image: Mapped[str | None]  # "data:image/jpeg;base64,..."
+
+
 class Profile(Base):
     __tablename__ = "profiles"
     __table_args__ = (
