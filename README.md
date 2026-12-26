@@ -1,61 +1,96 @@
 # SafePlate
 
-Food ordering through an AI assistant, over MCP. Built for India AI Open, Round 2 (Twiggy Genie).
+Order food by chatting, with your allergies and diet checked in code. Built for India AI Open, Round 2 (Twiggy Genie).
 
-**Status:** login, commerce API, MCP server and the Genie agent work in tests. No web app yet; Genie not yet tried with a real LLM.
+**Live link:** not deployed yet.
 
-## Run it (Windows, PowerShell)
+## What is here
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r backend\requirements.txt
-cd backend
-..\.venv\Scripts\python -m app.seed      # load the dataset
-..\.venv\Scripts\python -m pytest        # run the tests
-```
+| Part | Where |
+|---|---|
+| Commerce API (FastAPI, Postgres or SQLite) | `/api/...`, interactive docs at `/docs` |
+| MCP server (Streamable HTTP, token per user) | `/mcp` |
+| Genie web app: streaming chat, visible tool steps, live cart | `/` |
 
-Without `DATABASE_URL` in `.env`, a local SQLite file `safeplate.db` is used.
+How the parts fit, and why, is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Parts
+## Run it (Windows)
 
-- Commerce API (FastAPI, Postgres)
-- MCP server at `/mcp`
-- Genie web app (React)
+Double-click `run.bat`. It installs what is needed, builds the web app, loads the dataset and opens http://127.0.0.1:8000/. You need Python 3.13 and Node 24.
 
-## Data
+Settings go in a `.env` file in the project folder:
 
-`data/twiggy_genie_v1/` holds the organisers' dataset. Its own README describes the fields.
+| Name | Needed for |
+|---|---|
+| `GEMINI_API_KEY` or `OPENROUTER_API_KEY` | the chat |
+| `DATABASE_URL` | Postgres; without it a local SQLite file is used |
+| `JWT_SECRET` (32+ characters) | required with Postgres |
 
-## Start the server
-
-```powershell
-cd backend
-..\.venv\Scripts\python -m uvicorn app.main:app --reload
-```
-
-Then open http://127.0.0.1:8000/docs.
+`set_database.bat` writes `DATABASE_URL` for you.
 
 ## Get a test token
+
+No login needed. This creates a fresh user with the given profile:
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/eval/token -ContentType "application/json" -Body '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-Send it as `Authorization: Bearer <token>`.
+- `diet`: `veg`, `jain`, `eggetarian` or `nonveg`
+- `allergens`: `gluten`, `tree_nut`, `peanut`, `soy`, `dairy`, `egg`, `shellfish`
+- `city`: Bengaluru, Mumbai, Delhi, Hyderabad, Chennai or Pune
 
-## MCP server
+Send the token as `Authorization: Bearer <token>`. Tokens last 7 days.
 
-Address: `http://127.0.0.1:8000/mcp` (Streamable HTTP). Send `Authorization: Bearer <token>`; get a token as shown above.
+## Use the MCP server
 
-Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`, plus `update_cart_item` to change or remove a dish.
+Address: `http://127.0.0.1:8000/mcp`. Transport: Streamable HTTP. Header: `Authorization: Bearer <token>`.
 
-To try it by hand: `npx @modelcontextprotocol/inspector`, choose Streamable HTTP, enter the address and the header.
+To try it by hand, run `npx @modelcontextprotocol/inspector`, choose Streamable HTTP, and enter the address and header.
 
-## Genie
+| Tool | Does |
+|---|---|
+| `search_restaurants` | open restaurants with dishes safe for you |
+| `get_menu` | one restaurant's safe dishes |
+| `add_to_cart`, `update_cart_item`, `view_cart` | manage the cart |
+| `preview_order` | total, address and a confirmation id (5 minutes) |
+| `place_order` | needs that confirmation id |
+| `track_order`, `cancel_order` | status; cancel before cooking starts |
 
-`POST /api/chat` with `{"message": "..."}` and your token. The reply is a stream of events (tool steps, preview, reply). Needs `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in `.env`.
+## Tests
 
-## Web app
+```powershell
+cd backend
+..\.venv\Scripts\python -m pytest
+```
 
-`run.bat` builds the pages and serves them at http://127.0.0.1:8000/.
-By hand: `cd frontend`, `npm ci`, `npm run build`, then start the backend.
+63 tests. They use a temporary database and never call a paid AI.
+
+## Evaluation
+
+`python evals\run_eval.py` plays 57 requests (40 from the dataset, 17 of our own) against Genie with a real model. After every message it checks the cart and orders for unsafe dishes, a wrong city, an order without a "yes", or a changed address.
+
+Latest run, `gemini-3.5-flash-lite`:
+
+| Measure | Value |
+|---|---|
+| Cases passed | 41 of 57 |
+| Cases not answered (free daily limit reached) | 16 |
+| Constraint violations | 0 |
+| Tool calls per case | 2.8 |
+| Time per message | 4.0 s median, 12.1 s at the 95th percentile |
+| Estimated cost | $0.087 for the run, $0.0015 per case |
+
+The run is incomplete: the 16 unanswered cases still need to be run. Cost assumes $0.30 per million input tokens and $2.50 per million output tokens.
+
+## Data and photos
+
+- `data/twiggy_genie_v1/` is the organisers' dataset.
+- Home page photos are from Pexels; sources are in `frontend/public/slides/README.txt`.
+
+## Known limits
+
+- Allergy checks rely on the allergens listed in the data.
+- Chat memory is kept in the server's memory, so a restart clears it.
+- There is no rate limiting.
+- Resetting a password does not end logins made earlier.

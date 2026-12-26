@@ -117,12 +117,17 @@ def test_order_from_search_to_cancel(base_url):
         _, found, _ = await call("search_restaurants")
         assert [d["dish_id"] for d in found["restaurants"][0]["matching_dishes"]] == ["SAFE"]
 
+        _, menu, _ = await call("get_menu", restaurant_id="R1")
+        assert [d["dish_id"] for d in menu["dishes"]] == ["SAFE"]
+
         is_error, _, text = await call("add_to_cart", dish_id="PEANUT")
         assert is_error and "allergic" in text
 
         await call("add_to_cart", dish_id="SAFE")
         _, cart, _ = await call("update_cart_item", dish_id="SAFE", quantity=2)
         assert cart["total"] == 400
+        _, viewed, _ = await call("view_cart")
+        assert viewed["total"] == 400
 
         is_error, _, text = await call("place_order", confirmation_id="made-up")
         assert is_error and "preview_order" in text
@@ -143,3 +148,15 @@ def test_order_from_search_to_cancel(base_url):
         return await client.call_tool("track_order", {"order_id": order_id})
 
     assert run_as(base_url, new_token(base_url), intruder).is_error
+
+
+def test_search_at_night_says_the_places_are_closed(base_url, monkeypatch):
+    night = datetime(2026, 12, 25, 3, 0, tzinfo=delivery.IST)
+    monkeypatch.setattr(delivery, "now_ist", lambda: night)
+
+    async def work(client):
+        return (await client.call_tool("search_restaurants", {})).structured_content
+
+    found = run_as(base_url, new_token(base_url), work)
+    assert found["restaurants"] == []
+    assert "Test Kitchen (opens 10:00)" in found["note"]

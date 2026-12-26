@@ -62,6 +62,7 @@ def search_restaurants(
     min_rating: float | None = None,
     max_eta: int | None = None,
     limit: int = 10,
+    closed: bool = False,  # True: look only among places outside their opening hours
 ) -> list[RestaurantView]:
     statement = (
         select(Restaurant)
@@ -75,7 +76,7 @@ def search_restaurants(
 
     results = []
     for restaurant in restaurants:
-        if not is_open_now(restaurant):
+        if not restaurant.is_open or is_open_now(restaurant) == closed:
             continue
         if cuisine and restaurant.cuisine.lower() != cuisine:
             continue
@@ -116,6 +117,17 @@ def search_restaurants(
 
     results.sort(key=lambda r: (-r.rating, r.eta_minutes, r.restaurant_id))
     return results[:limit]
+
+
+def closed_note(session: Session, profile: Profile, **filters) -> str | None:
+    """When nothing open matches, say which places would, and when they open."""
+    found = search_restaurants(session, profile, closed=True, **{**filters, "max_eta": None, "limit": 3})
+    if not found:
+        return None
+    places = ", ".join(
+        f"{r.name} (opens {session.get(Restaurant, r.restaurant_id).opens_at:%H:%M})" for r in found
+    )
+    return f"Nothing open matches right now. These have matching dishes but are closed: {places}. Times are IST."
 
 
 def get_menu(session: Session, profile: Profile, restaurant_id: str) -> MenuView:

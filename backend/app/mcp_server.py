@@ -40,6 +40,7 @@ server = MCPServer("safeplate", instructions=INSTRUCTIONS)
 
 class SearchView(BaseModel):
     restaurants: list[RestaurantView]
+    note: str | None = None  # why the list is empty, if the matching places are closed
 
 
 def user_id_from(headers) -> int | None:
@@ -77,11 +78,13 @@ def search_restaurants(
 ) -> SearchView:
     """Open restaurants in the user's city with dishes that are safe for the user."""
     with as_user(ctx) as (session, profile):
-        found = catalog.search_restaurants(
-            session, profile, query=query, cuisine=cuisine, veg_only=veg_only,
-            max_price=max_price, spice=spice, min_rating=min_rating, max_eta=max_eta, limit=limit,
+        filters = dict(
+            query=query, cuisine=cuisine, veg_only=veg_only, max_price=max_price,
+            spice=spice, min_rating=min_rating, max_eta=max_eta, limit=limit,
         )
-        return SearchView(restaurants=found)
+        found = catalog.search_restaurants(session, profile, **filters)
+        note = None if found else catalog.closed_note(session, profile, **filters)
+        return SearchView(restaurants=found, note=note)
 
 
 @server.tool(annotations=READ)
