@@ -4,6 +4,7 @@ import BrowseMenu from "./BrowseMenu.jsx";
 import CartPage from "./CartPage.jsx";
 import DishCards from "./DishCards.jsx";
 import SidePanel, { STATUS } from "./SidePanel.jsx";
+import useVoice from "./useVoice.js";
 
 // Photo, what the button says.
 const EXAMPLES = [
@@ -26,6 +27,7 @@ export default function ChatPage({ view, go, messages, setMessages, onCart }) {
   const watching = useRef(new Map()); // order id -> how to stop watching it
 
   const add = (from, content) => setMessages((list) => [...list, { from, content }]);
+  const voice = useVoice(setText, (message) => add("error", message));
 
   function refresh() {
     api("/api/cart").then(setCart).catch(() => {});
@@ -73,6 +75,7 @@ export default function ChatPage({ view, go, messages, setMessages, onCart }) {
 
   async function send(message) {
     if (!message.trim() || busy) return;
+    voice.stop();
     add("me", message);
     setText("");
     setBusy(true);
@@ -109,6 +112,10 @@ export default function ChatPage({ view, go, messages, setMessages, onCart }) {
 
   const setQuantity = (id, quantity) => change(`/api/cart/items/${id}`, "PUT", { quantity });
   const cancel = (id) => change(`/api/orders/${id}/cancel`, "POST");
+
+  useEffect(() => {
+    if (view !== "/chat") voice.stop();
+  }, [view]);
 
   if (view === "/cart") {
     return (
@@ -168,8 +175,19 @@ export default function ChatPage({ view, go, messages, setMessages, onCart }) {
           </div>
         )}
         <form className="composer" onSubmit={(e) => { e.preventDefault(); send(text); }}>
-          <input value={text} maxLength={1000} placeholder="What do you feel like eating?"
-            aria-label="Message to Genie" onChange={(e) => setText(e.target.value)} />
+          <input value={text} maxLength={1000} placeholder={voice.listening ? "Listening…" : "What do you feel like eating?"}
+            aria-label="Message to Genie" onChange={(e) => { voice.stop(); setText(e.target.value); }} />
+          {voice.supported && (
+            <button type="button" className="mic" aria-pressed={voice.listening} onClick={() => voice.toggle(text)}
+              aria-label={voice.listening ? "Stop listening" : "Speak your message"}
+              title="Speak, check the text, then press Send">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"
+                strokeLinecap="round" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="12" rx="3" />
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+              </svg>
+            </button>
+          )}
           <button className="primary" disabled={busy}>Send</button>
         </form>
       </main>

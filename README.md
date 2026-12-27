@@ -11,6 +11,7 @@ Order food by chatting, with your allergies and diet checked in code. Built for 
 | Commerce API (FastAPI, Postgres or SQLite) | `/api/...`, interactive docs at `/docs` |
 | MCP server (Streamable HTTP, token per user) | `/mcp` |
 | Genie web app: streaming chat, visible tool steps, live cart | `/` |
+| Voice typing in the chat (Chrome and Edge; the browser turns speech into text, and nothing is sent until you press Send) | `/chat` |
 
 How the parts fit, and why, is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
