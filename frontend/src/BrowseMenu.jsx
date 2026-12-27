@@ -10,6 +10,10 @@ const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
 
 // The data has no restaurant photos, so one of its dishes stands in. No two restaurants get the same one:
 // when a photo is taken, the earlier restaurant moves to another of its dishes if it can.
+// Any still without one gets a dining room picture. 13 is the most that can be left over in one city.
+const PLACES = [18823960, 1872892, 35833817, 8202730, 7931037, 11794317, 10135114, 3848879, 31138742,
+  20436149, 8495947, 31071253, 18832554].map((id) => `/places/place-${id}.jpg`);
+
 function pickPhotos(restaurants, dishNames) {
   const owner = new Map(); // photo -> restaurant id
   const place = (id, tried) => (dishNames[id] ?? []).some((name) => {
@@ -21,7 +25,10 @@ function pickPhotos(restaurants, dishNames) {
     return true;
   });
   restaurants.forEach((r) => place(r.restaurant_id, new Set()));
-  return Object.fromEntries([...owner].map(([photo, id]) => [id, photo]));
+  const photos = Object.fromEntries([...owner].map(([photo, id]) => [id, photo]));
+  restaurants.filter((r) => !photos[r.restaurant_id])
+    .forEach((r, i) => { photos[r.restaurant_id] = PLACES[i % PLACES.length]; });
+  return photos;
 }
 
 export default function BrowseMenu({ onAdd, onProfileChange }) {
@@ -144,9 +151,7 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
             <div className="places">
               {restaurants?.map((r) => (
                 <button key={r.restaurant_id} className="place-card" onClick={() => open(r.restaurant_id)}>
-                  {photos[r.restaurant_id]
-                    ? <img src={photos[r.restaurant_id]} alt="" loading="lazy" />
-                    : <span className="no-photo" aria-hidden="true">{r.cuisine}</span>}
+                  <img src={photos[r.restaurant_id]} alt="" loading="lazy" />
                   <strong>{r.name}</strong>
                   <small>{r.cuisine}</small>
                   <small>★ {r.rating} · from {r.eta_minutes} min</small>

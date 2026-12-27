@@ -47,7 +47,7 @@ export default function AboutPage({ loggedIn, go }) {
         </div>
       </section>
       <p className="credits">
-        <small>Dish photos are from Pexels and Wikimedia Commons. <a href="/dishes/README.txt">Photo credits</a></small>
+        <small>Photos are from Pexels and Wikimedia Commons. <a href="/dishes/README.txt">Dish photo credits</a> · <a href="/places/README.txt">Restaurant picture credits</a></small>
       </p>
     </main>
   );
