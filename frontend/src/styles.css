@@ -322,3 +322,7 @@ p.error.page { max-width: 1000px; margin: 12px auto 0; padding: 0 16px; }
 .layout:has(.browse) .places { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .layout:has(.browse) .place-card img { height: 170px; }
 .topbar:has(~ .layout .browse) > div { max-width: 1408px; }
+
+/* shown instead of repeating a photo */
+.no-photo { display: flex; align-items: center; justify-content: center; height: 170px; margin-bottom: 6px; background: linear-gradient(135deg, #b23121, #e0705f); color: #fff; font: 700 1.2rem var(--serif); }
+.cover { background: linear-gradient(135deg, #b23121, #e0705f); }

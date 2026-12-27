@@ -8,13 +8,27 @@ import { dishPhoto } from "./dishPhoto.js";
 const DIETS = [["veg", "Vegetarian"], ["jain", "Jain"], ["eggetarian", "Veg + egg"], ["nonveg", "Non-veg"]];
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
 
-// The data has no restaurant photos, so one of its dishes stands in.
-const photoFor = (dish) => dishPhoto(dish?.name ?? "") ?? "/slides/dosa.jpg";
+// The data has no restaurant photos, so one of its dishes stands in. No two restaurants get the same one:
+// when a photo is taken, the earlier restaurant moves to another of its dishes if it can.
+function pickPhotos(restaurants, dishNames) {
+  const owner = new Map(); // photo -> restaurant id
+  const place = (id, tried) => (dishNames[id] ?? []).some((name) => {
+    const photo = dishPhoto(name);
+    if (!photo || tried.has(photo)) return false;
+    tried.add(photo);
+    if (owner.has(photo) && !place(owner.get(photo), tried)) return false;
+    owner.set(photo, id);
+    return true;
+  });
+  restaurants.forEach((r) => place(r.restaurant_id, new Set()));
+  return Object.fromEntries([...owner].map(([photo, id]) => [id, photo]));
+}
 
 export default function BrowseMenu({ onAdd, onProfileChange }) {
   const [profile, setProfile] = useState(null);
   const [restaurants, setRestaurants] = useState(null);
   const [menu, setMenu] = useState(null); // the full menu of one restaurant
+  const [dishNames, setDishNames] = useState({});
   const [query, setQuery] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [error, setError] = useState("");
@@ -26,6 +40,11 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
   }, []);
 
   // Search again when the profile or a filter changes, after a short pause in typing.
+  useEffect(() => {
+    if (!profile) return;
+    api("/api/restaurant-dishes").then(setDishNames).catch(fail);
+  }, [profile]);
+
   useEffect(() => {
     if (!profile) return;
     const timer = setTimeout(() => {
@@ -51,8 +70,12 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
   }
 
   const searching = Boolean(query || maxPrice);
+  const photos = pickPhotos(restaurants ?? [], dishNames);
   const open = (id) => api(`/api/restaurants/${id}/menu`).then((found) => {
-    setMenu(found);
+    // The cover's dish goes last, so the same photo is not shown twice side by side.
+    const cover = photos[id];
+    const dishes = [...found.dishes].sort((a, b) => (dishPhoto(a.name) === cover) - (dishPhoto(b.name) === cover));
+    setMenu({ ...found, dishes, cover });
     window.scrollTo(0, 0);
   }).catch(fail);
 
@@ -86,7 +109,7 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
         <>
           <button className="link" onClick={() => setMenu(null)}>← All restaurants</button>
           <div className="cover">
-            <img src={photoFor(menu.dishes[0])} alt="" />
+            {menu.cover && <img src={menu.cover} alt="" />}
             <div>
               <h2>{menu.name}</h2>
               <p>{menu.cuisine} · ★ {menu.rating}
@@ -121,7 +144,9 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
             <div className="places">
               {restaurants?.map((r) => (
                 <button key={r.restaurant_id} className="place-card" onClick={() => open(r.restaurant_id)}>
-                  <img src={photoFor(r.matching_dishes[0])} alt="" loading="lazy" />
+                  {photos[r.restaurant_id]
+                    ? <img src={photos[r.restaurant_id]} alt="" loading="lazy" />
+                    : <span className="no-photo" aria-hidden="true">{r.cuisine}</span>}
                   <strong>{r.name}</strong>
                   <small>{r.cuisine}</small>
                   <small>★ {r.rating} · from {r.eta_minutes} min</small>

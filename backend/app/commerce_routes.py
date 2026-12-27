@@ -52,6 +52,11 @@ def search(
     )
 
 
+@router.get("/restaurant-dishes", tags=["food"])
+def restaurant_dishes(user: CurrentUser, session: SessionDep) -> dict[str, list[str]]:
+    return catalog.safe_dish_names(session, user.profile)
+
+
 @router.get("/restaurants/{restaurant_id}/menu", tags=["food"])
 def menu(restaurant_id: str, user: CurrentUser, session: SessionDep) -> MenuView:
     return catalog.get_menu(session, user.profile, restaurant_id)

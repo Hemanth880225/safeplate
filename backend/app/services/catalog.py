@@ -152,6 +152,15 @@ def closed_note(session: Session, profile: Profile, **filters) -> str | None:
     return f"Nothing open matches right now. These have matching dishes but are closed: {places}. Times are IST."
 
 
+def safe_dish_names(session: Session, profile: Profile) -> dict[str, list[str]]:
+    """Each restaurant's dishes this user may eat, without sizes. The web app picks card photos from these."""
+    statement = select(Restaurant).where(Restaurant.city == profile.city).options(selectinload(Restaurant.dishes))
+    return {
+        r.id: sorted({d.name.split(" (")[0] for d in r.dishes if not problem_with(d, profile)})
+        for r in session.scalars(statement)
+    }
+
+
 def get_menu(session: Session, profile: Profile, restaurant_id: str) -> MenuView:
     restaurant = session.get(Restaurant, restaurant_id)
     if restaurant is None or restaurant.city != profile.city:
