@@ -316,3 +316,9 @@ p.error.page { max-width: 1000px; margin: 12px auto 0; padding: 0 16px; }
 .cover > div { position: absolute; inset: auto 0 0; padding: 48px 18px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.82)); }
 .cover h2 { margin: 0 0 4px; font: 700 1.7rem var(--serif); color: #fff; }
 .cover p { margin: 2px 0 0; }
+
+/* the menu page uses more of a wide screen */
+.layout:has(.browse) { max-width: 1440px; }
+.layout:has(.browse) .places { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.layout:has(.browse) .place-card img { height: 170px; }
+.topbar:has(~ .layout .browse) > div { max-width: 1408px; }
