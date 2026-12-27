@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .. import limits
 from ..deps import CurrentUser, SessionDep, bearer
+from ..services.orders import list_orders
 from . import agent, rules
 
 router = APIRouter(prefix="/api", tags=["genie"])
@@ -45,12 +46,14 @@ def chat(
         session.commit()
         notice = f"I added {', '.join(new)} to your allergies. You can change this in your profile."
     user_id, token, budget = user.id, credentials.credentials, user.profile.budget
+    # So "where is my order?" works without the user knowing any number.
+    orders = ", ".join(f"#{o.order_id} from {o.restaurant_name}" for o in list_orders(session, user.profile)[:3])
 
     async def stream():
         if notice:
             yield event({"type": "notice", "text": notice})
         try:
-            async for item in agent.respond(user_id, token, body.message, budget):
+            async for item in agent.respond(user_id, token, body.message, budget, orders):
                 yield event(item)
         except Exception:  # the stream has started, so report the failure inside it
             logging.exception("Genie failed")

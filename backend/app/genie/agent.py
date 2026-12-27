@@ -152,7 +152,7 @@ async def place_pending(client: Client, chat: Chat) -> AsyncIterator[dict]:
         yield {"type": "reply", "text": f"I could not place it. {data}"}
 
 
-async def think(client: Client, chat: Chat, message: str, budget: int | None) -> AsyncIterator[dict]:
+async def think(client: Client, chat: Chat, message: str, budget: int | None, orders: str) -> AsyncIterator[dict]:
     listed = (await client.list_tools()).tools
     tools = [
         {"type": "function", "function": {"name": t.name, "description": t.description, "parameters": t.input_schema}}
@@ -165,6 +165,9 @@ async def think(client: Client, chat: Chat, message: str, budget: int | None) ->
     if budget:
         system += (f"\nThe user's usual budget is ₹{budget} an order. Suggest dishes within it (use max_price). "
                    "If what they ask for costs more, show it and say it is above their budget.")
+    if orders:
+        system += (f"\nThe user's recent orders, newest first: {orders}. For 'where is my order' or "
+                   "'cancel my order' use the newest one. Never ask the user for an order number.")
     if chat.seen:
         system += "\nDishes shown recently: " + "; ".join(chat.seen.values())
     messages = [{"role": "system", "content": system}, *chat.history, {"role": "user", "content": message}]
@@ -221,7 +224,9 @@ async def think(client: Client, chat: Chat, message: str, budget: int | None) ->
     yield {"type": "reply", "text": "That took too many steps. Please ask in a simpler way."}
 
 
-async def respond(user_id: int, token: str, message: str, budget: int | None = None) -> AsyncIterator[dict]:
+async def respond(
+    user_id: int, token: str, message: str, budget: int | None = None, orders: str = ""
+) -> AsyncIterator[dict]:
     """Everything that happens for one chat message, as a stream of events."""
     chat = chats.setdefault(user_id, Chat())
     async with chat.lock:
@@ -241,7 +246,7 @@ async def respond(user_id: int, token: str, message: str, budget: int | None = N
             else:
                 chat.pending = None  # anything else: the old preview no longer stands
                 chat.limit = rules.price_limit(message) or chat.limit
-                events = think(client, chat, message, budget)
+                events = think(client, chat, message, budget, orders)
             if events:
                 async for event in events:
                     if event["type"] == "reply":
