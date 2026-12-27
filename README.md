@@ -4,6 +4,29 @@ Order food by chatting, with your allergies and diet checked in code. Built for 
 
 **Live link:** https://safeplate-o137.onrender.com (free hosting, so the first visit after a quiet spell can take about a minute).
 
+## Try it (test logins)
+
+No shared password is needed. Either:
+- **Web:** open the live link, choose sign up, and pick a diet, allergies and city. It takes about a minute.
+- **API or MCP:** get a ready-made user from `POST /api/eval/token` (see "Get a test token"). On the live site, use `https://safeplate-o137.onrender.com` in place of `http://127.0.0.1:8000`.
+
+## Feature status
+
+| Item | Status |
+|---|---|
+| M1 Login and profile | Done |
+| M2 Commerce API | Done |
+| M3 MCP server | Done. Tested on the live site with the official MCP Python client; not yet tried in Claude Desktop, Cursor or MCP Inspector |
+| M4 Agent | Done |
+| M5 Guardrails in code (allergens, diet, second yes above ₹2000, instructions hidden in restaurant text) | Done |
+| M6 Evaluation (at least 25 requests) | Done: 57 requests |
+| G1 Streaming tool steps | Done |
+| G2 "Your usual" | Done |
+| G3 Live order tracking in the chat | Done |
+| Bonus: voice | Voice typing only (speech to text); Genie does not speak |
+| Bonus: Hinglish | Tried once with a real model; not part of the evaluation |
+| Bonus: group orders, time or weather | Not built |
+
 ## What is here
 
 | Part | Where |
@@ -21,7 +44,7 @@ The web app also has a cart page (review, then confirm; no payment is taken), an
 
 Double-click `run.bat`. It installs what is needed, builds the web app, loads the dataset and opens http://127.0.0.1:8000/. You need Python 3.13 and Node 24.
 
-Settings go in a `.env` file in the project folder:
+Settings go in a `.env` file in the project folder (copy `.env.example`):
 
 | Name | Needed for |
 |---|---|
@@ -91,6 +114,18 @@ How to read this:
 - Cost assumes $0.30 per million input tokens and $2.50 per million output tokens.
 
 The details of every case are in `evals/results.json`.
+
+## AI usage log
+
+AI was used heavily, and this is what it did.
+
+| Tool | Used for |
+|---|---|
+| Claude Code | Wrote most of the code, tests, evaluation runner and documents; ran browser and live checks |
+| A second AI assistant | Help with deploying to Render |
+| Gemini (with OpenRouter as fallback) | The model inside Genie while the app runs |
+
+My part: choosing the features and the look, trying the app and reporting what was wrong, and deploying it. Examples of fixes that came from that: repeated and unrelated restaurant photos, the browser Back button not returning from a restaurant, and adding voice typing.
 
 ## Data and photos
 

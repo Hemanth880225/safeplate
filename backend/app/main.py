@@ -65,7 +65,7 @@ def order_error(_request: Request, error: OrderError) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=error.status)
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])  # uptime monitors send HEAD
 def health() -> dict:
     return {"status": "ok"}
 

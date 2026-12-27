@@ -22,6 +22,13 @@ def test_a_password_reset_ends_older_logins(client):
     assert client.get("/api/profile", headers=auth(login)).status_code == 200
 
 
+def test_health_answers_get_and_head(client):
+    """Uptime monitors such as UptimeRobot check with HEAD."""
+    get = client.get("/api/health")
+    assert get.status_code == 200 and get.json() == {"status": "ok"}
+    assert client.head("/api/health").status_code == 200
+
+
 def test_security_headers_are_sent(client):
     headers = client.get("/api/health").headers
     assert headers["x-frame-options"] == "DENY"

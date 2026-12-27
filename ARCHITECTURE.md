@@ -31,6 +31,26 @@ Genie uses the same MCP server as an outside assistant would, with the same toke
 5. When the model previews an order, the loop stops. The summary shown is written by code from the real cart.
 6. Only if the next message is a plain "yes" does the code call `place_order`. The model is never given that tool.
 
+## Data model
+
+```mermaid
+erDiagram
+    users ||--|| profiles : has
+    users ||--o{ cart_items : holds
+    users ||--o{ confirmations : previews
+    users ||--o{ orders : places
+    restaurants ||--o{ dishes : serves
+    restaurants ||--o{ orders : receives
+    dishes ||--o{ cart_items : "is in"
+    confirmations ||--o| orders : "used once by"
+    orders ||--|{ order_items : contains
+```
+
+- `profiles` hold diet, allergens, city, address and budget.
+- `order_items` copy the name and price at order time, so old orders never change.
+- `orders.confirmation_id` is unique, so one preview can make only one order.
+- `recovery_codes`, `token_versions` and `identities` are small extra tables keyed by user.
+
 ## Safety
 
 | Risk | What stops it |
