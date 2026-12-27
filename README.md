@@ -2,7 +2,7 @@
 
 Order food by chatting, with your allergies and diet checked in code. Built for India AI Open, Round 2 (Twiggy Genie).
 
-**Live link:** not deployed yet.
+**Live link:** https://safeplate-o137.onrender.com (free hosting, so the first visit after a quiet spell can take about a minute).
 
 ## What is here
 
