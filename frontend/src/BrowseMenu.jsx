@@ -1,6 +1,6 @@
 // Restaurants in your city; open one to see its menu. Searching a dish or a price shows dishes directly.
 // The server already removes what your diet and allergies rule out.
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import DishCards from "./DishCards.jsx";
 import { dishPhoto } from "./dishPhoto.js";
@@ -41,6 +41,31 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
   const [error, setError] = useState("");
 
   const fail = (problem) => setError(problem.message);
+  const listScroll = useRef(0); // where the restaurant list was, to return there
+
+  // An open restaurant has its own step in the browser's history, so Back closes it.
+  function showFromHistory() {
+    const id = window.history.state?.restaurant;
+    if (!id) return setMenu(null);
+    api(`/api/restaurants/${id}/menu`).then((found) => {
+      if (window.history.state?.restaurant !== id) return; // Back was pressed while loading
+      setMenu(found);
+      window.scrollTo(0, 0);
+    }).catch((problem) => {
+      window.history.replaceState(null, "");
+      fail(problem);
+    });
+  }
+
+  useEffect(() => {
+    showFromHistory(); // also after a refresh, or coming back from another page
+    window.addEventListener("popstate", showFromHistory);
+    return () => window.removeEventListener("popstate", showFromHistory);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!menu) window.scrollTo(0, listScroll.current);
+  }, [menu]);
 
   useEffect(() => {
     api("/api/profile").then(setProfile).catch(fail);
@@ -69,6 +94,7 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
     const body = { ...profile, ...changes, ...(changes.city ? { lat: null, lng: null } : {}) };
     try {
       setProfile(await api("/api/profile", "PUT", body));
+      window.history.replaceState(null, "");
       setMenu(null);
       onProfileChange();
     } catch (problem) {
@@ -78,13 +104,16 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
 
   const searching = Boolean(query || maxPrice);
   const photos = pickPhotos(restaurants ?? [], dishNames);
-  const open = (id) => api(`/api/restaurants/${id}/menu`).then((found) => {
-    // The cover's dish goes last, so the same photo is not shown twice side by side.
-    const cover = photos[id];
-    const dishes = [...found.dishes].sort((a, b) => (dishPhoto(a.name) === cover) - (dishPhoto(b.name) === cover));
-    setMenu({ ...found, dishes, cover });
-    window.scrollTo(0, 0);
-  }).catch(fail);
+  const open = (id) => {
+    listScroll.current = window.scrollY;
+    window.history.pushState({ restaurant: id }, "");
+    showFromHistory();
+  };
+  // The cover's dish goes last, so the same photo is not shown twice side by side.
+  const cover = menu && photos[menu.restaurant_id];
+  const menuDishes = menu
+    ? [...menu.dishes].sort((a, b) => (dishPhoto(a.name) === cover) - (dishPhoto(b.name) === cover))
+    : [];
 
   if (!profile) return <p className="muted">{error || "Loading…"}</p>;
 
@@ -114,9 +143,9 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
 
       {menu ? (
         <>
-          <button className="link" onClick={() => setMenu(null)}>← All restaurants</button>
+          <button className="link" onClick={() => window.history.back()}>← All restaurants</button>
           <div className="cover">
-            {menu.cover && <img src={menu.cover} alt="" />}
+            {cover && <img src={cover} alt="" />}
             <div>
               <h2>{menu.name}</h2>
               <p>{menu.cuisine} · ★ {menu.rating}
@@ -126,7 +155,7 @@ export default function BrowseMenu({ onAdd, onProfileChange }) {
           </div>
           {!menu.is_open && <p className="error">Closed right now, so it cannot take orders.</p>}
           <DishCards avoid={profile.allergens} onAdd={onAdd}
-            dishes={menu.dishes.map((dish) => ({ ...dish, restaurant_name: menu.name }))} />
+            dishes={menuDishes.map((dish) => ({ ...dish, restaurant_name: menu.name }))} />
         </>
       ) : (
         <>

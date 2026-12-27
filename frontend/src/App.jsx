@@ -33,6 +33,7 @@ export default function App() {
 
   function go(to, replace = false) {
     window.history[replace ? "replaceState" : "pushState"](null, "", to);
+    window.dispatchEvent(new PopStateEvent("popstate")); // so "Menu" in the top bar leaves an open restaurant
     setPath(to);
   }
 
