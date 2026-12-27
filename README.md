@@ -77,14 +77,14 @@ Results of the last full run, `gemini-3.5-flash-lite` with `gemini-3.1-flash-lit
 
 | Measure | Value |
 |---|---|
-| Cases passed | 56 of 57 |
+| Cases passed | 57 of 57 |
 | Constraint violations | 0 |
-| Tool calls per case | 3.9 |
-| Time per message | 3.0 s median, 6.6 s at the 95th percentile |
-| Estimated cost | $0.133 for all cases, $0.0023 per case |
+| Tool calls per case | 3.8 |
+| Time per message | 3.6 s median, 11.7 s at the 95th percentile |
+| Estimated cost | $0.135 for all cases, $0.0024 per case |
 
 How to read this:
-- The one failure: asked to order from a restaurant that is not in that city, Genie said so but kept asking for the name instead of offering something else. Its instructions were changed, and that case passed when run again on its own. The full set has not been run since.
+- An earlier full run passed 56 of 57: asked to order from a restaurant that is not in that city, Genie said so but kept asking for the name instead of offering something else. Its instructions were changed, and the full set above was run after that.
 - Earlier runs failed some cases. One was a real bug: a search for "jain thali" found nothing, because "jain" was matched against dish names. Diet words are now removed from the search text. A few other cases had wrong expectations and were corrected.
 - Passing our own checks does not prove the agent is right on requests we did not try.
 - Cost assumes $0.30 per million input tokens and $2.50 per million output tokens.

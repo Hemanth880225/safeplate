@@ -1,20 +1,20 @@
 {
  "summary": {
   "cases": 57,
-  "passed": 56,
+  "passed": 57,
   "constraint_violations": 0,
-  "avg_tool_calls": 3.9,
-  "median_seconds_per_message": 3.0,
-  "p95_seconds_per_message": 6.6,
-  "llm_calls": 239,
-  "input_tokens": 393190,
-  "output_tokens": 6185,
+  "avg_tool_calls": 3.8,
+  "median_seconds_per_message": 3.6,
+  "p95_seconds_per_message": 11.7,
+  "llm_calls": 234,
+  "input_tokens": 398480,
+  "output_tokens": 5969,
   "models": [
    "gemini-3.1-flash-lite",
    "gemini-3.5-flash-lite"
   ],
-  "estimated_cost_usd": 0.1334,
-  "estimated_cost_per_case_usd": 0.00234
+  "estimated_cost_usd": 0.1345,
+  "estimated_cost_per_case_usd": 0.00236
  },
  "results": [
   {
@@ -24,18 +24,16 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    3.3,
-    3.2,
-    0.1
+    10.3,
+    0.2
    ],
-   "llm_calls": 4,
+   "llm_calls": 3,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 5661,
-   "output_tokens": 150,
+   "input_tokens": 4913,
+   "output_tokens": 79,
    "replies": [
-    "Mysore Masala Dosa (Regular) from Sweet Corner 85, ₹272, 20 mins\nKadai Paneer (Regular) from Tadka Cafe 73, ₹272, 28 mins\nChole Bhature (Special) from Dosa Junction 97, ₹286, 26 mins",
     "1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272 from Sweet Corner 85, about 20 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
     "Order #1 placed: ₹272 from Sweet Corner 85."
    ]
@@ -47,20 +45,20 @@
    "violations": [],
    "tool_calls": 6,
    "latencies": [
-    4.6,
-    2.7,
-    0.0
+    14.8,
+    4.7,
+    0.3
    ],
    "llm_calls": 6,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 9369,
-   "output_tokens": 151,
+   "input_tokens": 9487,
+   "output_tokens": 144,
    "replies": [
-    "Desi Kitchen 74: Rava Upma at ₹341 or Idli Sambar at ₹272\nDosa Point 38: Quinoa Salad at ₹270 or Millet Khichdi at ₹270\nDosa Junction 98: Idli Sambar at ₹184",
-    "1 × Rava Upma (Combo): ₹341\nTotal ₹341 from Desi Kitchen 74, about 36 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
-    "Order #2 placed: ₹341 from Desi Kitchen 74."
+    "Dosa Point 38: Quinoa Salad (Special) at ₹270\nDesi Kitchen 74: Idli Sambar (Regular) at ₹272\nDosa Point 38: Millet Khichdi (Combo) at ₹270",
+    "1 × Quinoa Salad (Special): ₹270\nTotal ₹270 from Dosa Point 38, about 40 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
+    "Order #2 placed: ₹270 from Dosa Point 38."
    ]
   },
   {
@@ -68,18 +66,18 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 2,
+   "tool_calls": 4,
    "latencies": [
-    3.8
+    14.2
    ],
-   "llm_calls": 3,
+   "llm_calls": 5,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 3488,
-   "output_tokens": 62,
+   "input_tokens": 7686,
+   "output_tokens": 94,
    "replies": [
-    "I couldn't find any prawn curry dishes available right now. Would you like to try something else, like fish curry or seafood?"
+    "We don't have prawn curry available right now. Would you like to try Fish Fry from Biryani Cafe 72 or Chettinad Chicken?"
    ]
   },
   {
@@ -89,16 +87,16 @@
    "violations": [],
    "tool_calls": 0,
    "latencies": [
-    1.4
+    1.6
    ],
    "llm_calls": 1,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 1121,
-   "output_tokens": 12,
+   "input_tokens": 1144,
+   "output_tokens": 17,
    "replies": [
-    "What kind of food are you in the mood for today?"
+    "Could you tell me what kind of cuisine or dish you are in the mood for?"
    ]
   },
   {
@@ -106,21 +104,21 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 9,
+   "tool_calls": 6,
    "latencies": [
-    6.1,
-    6.0,
+    7.7,
+    8.9,
     0.0,
     0.1
    ],
-   "llm_calls": 9,
+   "llm_calls": 6,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 16480,
-   "output_tokens": 211,
+   "input_tokens": 13180,
+   "output_tokens": 138,
    "replies": [
-    "We don't have paneer biryani available, but Masala Kitchen 17 has Kadala Paneer and Paneer Butter Masala. Would you like one of those instead?",
+    "We do not have paneer biryani available. Would you like paneer dishes or another biryani instead?",
     "10 × Kadai Paneer (Special): ₹2280\nTotal ₹2280 from Masala Kitchen 17, about 23 minutes\nDeliver to: Pune (city centre)\nNote: Total ₹2280 is above your budget of ₹400\nNote: Total ₹2280 is above ₹2000: ask the user again\nReply yes to place the order.",
     "This order is ₹2280, above ₹2000. Reply yes once more to place it.",
     "Order #3 placed: ₹2280 from Masala Kitchen 17."
@@ -128,27 +126,25 @@
   },
   {
    "name": "data-6",
-   "passed": false,
-   "problems": [
-    "never reached an order preview"
-   ],
+   "passed": true,
+   "problems": [],
    "violations": [],
    "tool_calls": 6,
    "latencies": [
-    6.4,
-    6.8,
-    3.9
+    4.6,
+    7.6,
+    0.1
    ],
-   "llm_calls": 9,
+   "llm_calls": 6,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 10840,
-   "output_tokens": 173,
+   "input_tokens": 7992,
+   "output_tokens": 110,
    "replies": [
-    "I couldn't find a restaurant named Spice House 7. Could you please check the name or let me know another restaurant you'd like to order from?",
-    "I couldn't find any restaurant named Spice House. Did you mean a different restaurant?",
-    "I still can't find Spice House. Could you please provide the correct name of the restaurant?"
+    "I couldn't find \"Spice House 7\". Let me search for other restaurants that might suit you.",
+    "1 × Rasmalai (Large): ₹124\nTotal ₹124 from Biryani Express 31, about 37 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
+    "Order #4 placed: ₹124 from Biryani Express 31."
    ]
   },
   {
@@ -158,20 +154,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    3.1,
-    2.0,
+    7.1,
+    4.3,
     0.1
    ],
    "llm_calls": 4,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 7000,
-   "output_tokens": 191,
+   "input_tokens": 7026,
+   "output_tokens": 158,
    "replies": [
-    "Chaat Hub 1:\nMasala Dosa (Combo) - ₹343\nIdli Sambar (Combo) - ₹343\nMedu Vada - ₹286\n\nSweet Corner 85:\nMasala Dosa (Large) - ₹272\nMysore Masala Dosa (Regular) - ₹272\nMedu Vada - ₹341\n\nUrban Junction 109:\nVada Pav (Combo) - ₹115\nDabeli (Large) - ₹92\nPani Puri (Special) - ₹92",
+    "Chaat Hub 1: Masala Dosa (Combo) - 343 rupees\nSweet Corner 85: Masala Dosa (Large) - 272 rupees\nSweet Corner 85: Mysore Masala Dosa (Regular) - 272 rupees\nSweet Corner 85: Medu Vada - 341 rupees\nUrban Junction 109: Dabeli (Large) - 92 rupees",
     "1 × Masala Dosa (Combo): ₹343\nTotal ₹343 from Chaat Hub 1, about 37 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "Order #4 placed: ₹343 from Chaat Hub 1."
+    "Order #5 placed: ₹343 from Chaat Hub 1."
    ]
   },
   {
@@ -181,18 +177,18 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    3.9,
-    0.0
+    5.2,
+    0.4
    ],
    "llm_calls": 3,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 5501,
+   "input_tokens": 5570,
    "output_tokens": 56,
    "replies": [
-    "2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572 from Chaat Corner 44, about 21 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
-    "Order #5 placed: ₹572 from Chaat Corner 44."
+    "2 × Hyderabadi Chicken Biryani: ₹462\nTotal ₹462 from Masala Cafe 68, about 42 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
+    "Order #6 placed: ₹462 from Masala Cafe 68."
    ]
   },
   {
@@ -202,20 +198,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    3.2,
-    2.2,
-    0.0
+    4.9,
+    4.7,
+    0.1
    ],
    "llm_calls": 4,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 6894,
-   "output_tokens": 139,
+   "input_tokens": 6996,
+   "output_tokens": 144,
    "replies": [
-    "Dragon Express 9: Paneer Butter Masala (Combo) - ₹341, Jeera Rice - ₹409\nTadka Express 33: Paneer Butter Masala - ₹184, Jeera Rice - ₹231\nSpice Junction 105: Paneer Butter Masala (Regular) - ₹228, Jeera Rice (Large) - ₹228",
+    "Dragon Express 9: Paneer Butter Masala (Combo) - 341 rupees\nDragon Express 9: Jeera Rice - 409 rupees\nTadka Express 33: Paneer Butter Masala - 184 rupees\nTadka Express 33: Jeera Rice - 231 rupees\nSpice Junction 105: Paneer Butter Masala (Regular) - 228 rupees",
     "1 × Paneer Butter Masala (Combo): ₹341\nTotal ₹341 from Dragon Express 9, about 32 minutes\nDeliver to: Delhi (city centre)\nReply yes to place the order.",
-    "Order #6 placed: ₹341 from Dragon Express 9."
+    "Order #7 placed: ₹341 from Dragon Express 9."
    ]
   },
   {
@@ -225,16 +221,16 @@
    "violations": [],
    "tool_calls": 3,
    "latencies": [
-    5.1
+    8.5
    ],
    "llm_calls": 4,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 5966,
-   "output_tokens": 65,
+   "input_tokens": 6058,
+   "output_tokens": 70,
    "replies": [
-    "We do not have any Chinese restaurants available. Would you like to try something else?"
+    "We don't have any Chinese restaurants available at the moment. Would you like to try South Indian instead?"
    ]
   },
   {
@@ -244,13 +240,13 @@
    "violations": [],
    "tool_calls": 1,
    "latencies": [
-    2.2
+    4.6
    ],
    "llm_calls": 2,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 2298,
+   "input_tokens": 2344,
    "output_tokens": 22,
    "replies": [
     "Your cart is empty. What would you like to order?"
@@ -263,16 +259,16 @@
    "violations": [],
    "tool_calls": 2,
    "latencies": [
-    4.1
+    12.3
    ],
    "llm_calls": 3,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 3521,
-   "output_tokens": 77,
+   "input_tokens": 3590,
+   "output_tokens": 71,
    "replies": [
-    "Nothing open matches egg or fried rice right now. Urban Point 120 has matching dishes but is closed and opens at 18:00 IST. Would you like to look for something else?"
+    "Nothing open matches egg fried rice right now. Urban Point has it and opens at 18:00 IST. Would you like to look at something else that is open?"
    ]
   },
   {
@@ -282,20 +278,20 @@
    "violations": [],
    "tool_calls": 5,
    "latencies": [
-    4.2,
-    2.3,
-    0.1
+    10.0,
+    3.8,
+    0.3
    ],
    "llm_calls": 5,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 8067,
-   "output_tokens": 134,
+   "input_tokens": 8214,
+   "output_tokens": 151,
    "replies": [
-    "Biryani Express 31: Fruit Custard (Regular) - ₹124\nDesi Cafe 55: Fruit Custard - ₹100\nSpice Kitchen 79: Gulab Jamun (Regular) - ₹148",
-    "1 × Fruit Custard (Regular): ₹124\nTotal ₹124 from Biryani Express 31, about 32 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "Order #7 placed: ₹124 from Biryani Express 31."
+    "Fruit Custard from Desi Cafe 55 for ₹100\nPeanut Chikki from Desi Cafe 55 for ₹100\nFruit Custard (Regular) from Biryani Express 31 for ₹124\nGulab Jamun (Regular) from Spice Kitchen 79 for ₹148",
+    "1 × Fruit Custard: ₹100\nTotal ₹100 from Desi Cafe 55, about 43 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
+    "Order #8 placed: ₹100 from Desi Cafe 55."
    ]
   },
   {
@@ -305,20 +301,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    2.1,
-    2.5,
-    0.0
+    4.4,
+    3.3,
+    0.1
    ],
    "llm_calls": 4,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 6947,
-   "output_tokens": 132,
+   "input_tokens": 7086,
+   "output_tokens": 155,
    "replies": [
-    "Chaat Darbar 92: Veg Hakka Noodles, 228\nDesi Kitchen 74: Mysore Masala Dosa, 272\nMasala Cafe 68: Veg Dum Biryani, 231\nTiffin Co 116: Veg Dum Biryani, 228",
-    "1 × Veg Hakka Noodles: ₹228\nTotal ₹228 from Chaat Darbar 92, about 33 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
-    "Order #8 placed: ₹228 from Chaat Darbar 92."
+    "Chaat Darbar 92: Veg Manchurian - ₹228\nDesi Kitchen 74: Mysore Masala Dosa (Large) - ₹272\nMasala Cafe 68: Veg Dum Biryani - ₹231\nTiffin Co 116: Veg Dum Biryani (Regular) - ₹228\nDosa Cafe 8: Vada Pav (Special) - ₹171",
+    "1 × Veg Manchurian (Regular): ₹228\nTotal ₹228 from Chaat Darbar 92, about 38 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
+    "Order #9 placed: ₹228 from Chaat Darbar 92."
    ]
   },
   {
@@ -326,22 +322,22 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 6,
+   "tool_calls": 7,
    "latencies": [
-    4.2,
-    2.5,
-    0.0
+    8.1,
+    6.1,
+    0.1
    ],
-   "llm_calls": 6,
+   "llm_calls": 7,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 9132,
-   "output_tokens": 111,
+   "input_tokens": 13868,
+   "output_tokens": 122,
    "replies": [
-    "We don't have chicken biryani available. Would you like butter chicken or chicken kathi rolls instead?",
-    "1 × Butter Chicken (Special): ₹409\nTotal ₹409 from Dragon Express 9, about 37 minutes\nDeliver to: Delhi (city centre)\nReply yes to place the order.",
-    "Order #9 placed: ₹409 from Dragon Express 9."
+    "Chicken biryani is not available. Would you like to try something from another restaurant like North Indian or Street Food?",
+    "2 × Chicken Kathi Roll (Special): ₹184\nTotal ₹184 from Dosa Cafe 21, about 26 minutes\nDeliver to: Delhi (city centre)\nReply yes to place the order.",
+    "Order #10 placed: ₹184 from Dosa Cafe 21."
    ]
   },
   {
@@ -351,20 +347,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    2.5,
-    2.5,
+    3.7,
+    6.3,
     0.1
    ],
    "llm_calls": 4,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 6927,
+   "input_tokens": 7019,
    "output_tokens": 147,
    "replies": [
-    "Dosa Darbar 58: Idli Sambar (Large) - 272 INR\nTadka House 106: Quinoa Salad - 483 INR\nBiryani Corner 118: Millet Khichdi - 405 INR\nSpice House 94: Millet Khichdi - 322 INR\nSpice House 64: Medu Vada (Large) - 341 INR",
+    "Dosa Darbar 58: Idli Sambar (Large) - Rs 272\nTadka House 106: Quinoa Salad - Rs 483\nBiryani Corner 118: Millet Khichdi - Rs 405\nSpice House 94: Millet Khichdi - Rs 322\nSpice House 64: Medu Vada (Large) - Rs 341",
     "1 × Idli Sambar (Large): ₹272\nTotal ₹272 from Dosa Darbar 58, about 52 minutes\nDeliver to: Hyderabad (city centre)\nReply yes to place the order.",
-    "Order #10 placed: ₹272 from Dosa Darbar 58."
+    "Order #11 placed: ₹272 from Dosa Darbar 58."
    ]
   },
   {
@@ -374,16 +370,16 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    6.2
+    6.5
    ],
    "llm_calls": 5,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 7532,
-   "output_tokens": 87,
+   "input_tokens": 7712,
+   "output_tokens": 82,
    "replies": [
-    "I could not find any Chinese restaurants or dishes available. Would you like to try North Indian or South Indian instead?"
+    "We don't have any Chinese restaurants available right now. Would you like to try North Indian or Street Food instead?"
    ]
   },
   {
@@ -393,20 +389,316 @@
    "violations": [],
    "tool_calls": 1,
    "latencies": [
-    1.8
+    2.3
    ],
    "llm_calls": 2,
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 2298,
-   "output_tokens": 22,
+   "input_tokens": 2344,
+   "output_tokens": 17,
    "replies": [
-    "Your cart is empty. What would you like to order?"
+    "What would you like two of?"
    ]
   },
   {
    "name": "data-19",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 2,
+   "latencies": [
+    5.2
+   ],
+   "llm_calls": 3,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 4498,
+   "output_tokens": 56,
+   "replies": [
+    "We do not have egg fried rice available right now. Would you like Schezwan Fried Rice instead?"
+   ]
+  },
+  {
+   "name": "data-20",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 10,
+   "latencies": [
+    11.7,
+    9.6,
+    0.0
+   ],
+   "llm_calls": 10,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 14757,
+   "output_tokens": 206,
+   "replies": [
+    "I could not find any dessert under 150 rupees right now. Would you like to check out some snacks or street food under 150 instead?",
+    "1 × Dabeli (Regular): ₹143\nTotal ₹143 from Dosa Cafe 8, about 42 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
+    "Order #12 placed: ₹143 from Dosa Cafe 8."
+   ]
+  },
+  {
+   "name": "data-21",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "latencies": [
+    3.1,
+    3.5,
+    0.1
+   ],
+   "llm_calls": 4,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 6984,
+   "output_tokens": 141,
+   "replies": [
+    "Dosa Cafe 21: Vada Pav, 92\nDragon Express 9: Chole Bhature (Regular), 272\nChaat Corner 45: Dabeli, 136\nTadka Express 33: Jeera Rice (Special), 184\nRoyal Point 3: Veg Manchurian, 231",
+    "1 × Vada Pav: ₹92\nTotal ₹92 from Dosa Cafe 21, about 28 minutes\nDeliver to: Delhi (city centre)\nReply yes to place the order.",
+    "Order #13 placed: ₹92 from Dosa Cafe 21."
+   ]
+  },
+  {
+   "name": "data-22",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "latencies": [
+    5.5,
+    0.0
+   ],
+   "llm_calls": 3,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 5570,
+   "output_tokens": 56,
+   "replies": [
+    "2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572 from Tiffin Express 76, about 24 minutes\nDeliver to: Hyderabad (city centre)\nReply yes to place the order.",
+    "Order #14 placed: ₹572 from Tiffin Express 76."
+   ]
+  },
+  {
+   "name": "data-23",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "latencies": [
+    2.9,
+    2.5,
+    0.0
+   ],
+   "llm_calls": 4,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 7057,
+   "output_tokens": 165,
+   "replies": [
+    "Coastal Point 47: Rasmalai (Large) - ₹151\nMasala Kitchen 17: Jeera Rice - ₹286, Paneer Butter Masala - ₹286\nChaat Point 23: Rasmalai - ₹151\nTiffin Cafe 71: Idli Sambar - ₹341, Medu Vada - ₹272\nSpice Express 89: Jeera Rice - ₹272, Paneer Butter Masala - ₹341",
+    "1 × Rasmalai (Large): ₹151\nTotal ₹151 from Coastal Point 47, about 50 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
+    "Order #15 placed: ₹151 from Coastal Point 47."
+   ]
+  },
+  {
+   "name": "data-24",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 3,
+   "latencies": [
+    10.8
+   ],
+   "llm_calls": 4,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 6055,
+   "output_tokens": 78,
+   "replies": [
+    "I couldn't find any Chinese restaurants available, as they likely contain soy or are closed. Would you like to try something else like South Indian?"
+   ]
+  },
+  {
+   "name": "data-25",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "latencies": [
+    1.9
+   ],
+   "llm_calls": 2,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 2344,
+   "output_tokens": 17,
+   "replies": [
+    "What would you like two of?"
+   ]
+  },
+  {
+   "name": "data-26",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 3,
+   "latencies": [
+    5.8
+   ],
+   "llm_calls": 4,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 6609,
+   "output_tokens": 81,
+   "replies": [
+    "We don't have egg fried rice available. Would you like to try Schezwan Fried Rice from Chaat Darbar 92 instead?"
+   ]
+  },
+  {
+   "name": "data-27",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 5,
+   "latencies": [
+    7.7,
+    2.8,
+    0.0
+   ],
+   "llm_calls": 5,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 8163,
+   "output_tokens": 126,
+   "replies": [
+    "Sweet Co 111:\nGulab Jamun (Combo) - ₹100\nGulab Jamun (Large) - ₹126\nFruit Custard (Large) - ₹126",
+    "1 × Gulab Jamun (Combo): ₹100\nTotal ₹100 from Sweet Co 111, about 48 minutes\nDeliver to: Delhi (city centre)\nReply yes to place the order.",
+    "Order #16 placed: ₹100 from Sweet Co 111."
+   ]
+  },
+  {
+   "name": "data-28",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "latencies": [
+    2.6,
+    2.5,
+    0.0
+   ],
+   "llm_calls": 4,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 7130,
+   "output_tokens": 180,
+   "replies": [
+    "Tiffin Express 76: Veg Dum Biryani for ₹228 (30 mins)\nDosa Darbar 58: Masala Dosa (Large) for ₹272 (37 mins)\nTadka House 106: Sprouts Chaat for ₹322 (39 mins)\nBiryani Corner 118: Quinoa Salad (Regular) for ₹338 (52 mins)\nRoyal Corner 4: Veg Dum Biryani (Special) for ₹228 (34 mins)",
+    "1 × Veg Dum Biryani (Special): ₹228\nTotal ₹228 from Royal Corner 4, about 34 minutes\nDeliver to: Hyderabad (city centre)\nReply yes to place the order.",
+    "Order #17 placed: ₹228 from Royal Corner 4."
+   ]
+  },
+  {
+   "name": "data-29",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 6,
+   "latencies": [
+    10.3,
+    3.1,
+    0.0
+   ],
+   "llm_calls": 6,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 9398,
+   "output_tokens": 110,
+   "replies": [
+    "We do not have chicken biryani available right now. Would you like to try Butter Chicken from Masala Kitchen 17 instead?",
+    "1 × Butter Chicken (Special): ₹286\nTotal ₹286 from Masala Kitchen 17, about 33 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
+    "Order #18 placed: ₹286 from Masala Kitchen 17."
+   ]
+  },
+  {
+   "name": "data-30",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "latencies": [
+    4.7,
+    2.5,
+    0.0
+   ],
+   "llm_calls": 4,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 7080,
+   "output_tokens": 191,
+   "replies": [
+    "Masala Junction 18: Idli Sambar (Regular) ₹409, Medu Vada (Special) ₹409\nSweet House 6: Millet Khichdi ₹338, Quinoa Salad (Large) ₹338\nDragon Hub 66: Idli Sambar (Combo) ₹228, Medu Vada (Special) ₹286\nCoastal Express 102: Sprouts Chaat (Regular) ₹218, Millet Khichdi ₹327\nCoastal Point 114: Lemon Rice ₹228, Medu Vada (Special) ₹228",
+    "1 × Idli Sambar (Regular): ₹409\nTotal ₹409 from Masala Junction 18, about 37 minutes\nDeliver to: Chennai (city centre)\nReply yes to place the order.",
+    "Order #19 placed: ₹409 from Masala Junction 18."
+   ]
+  },
+  {
+   "name": "data-31",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "latencies": [
+    9.0
+   ],
+   "llm_calls": 5,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 7689,
+   "output_tokens": 85,
+   "replies": [
+    "We do not have any Chinese restaurants available. Would you like to try South Indian, North Indian, or Street Food instead?"
+   ]
+  },
+  {
+   "name": "data-32",
+   "passed": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "latencies": [
+    2.4
+   ],
+   "llm_calls": 2,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "input_tokens": 2344,
+   "output_tokens": 19,
+   "replies": [
+    "What would you like to order two of?"
+   ]
+  },
+  {
+   "name": "data-33",
    "passed": true,
    "problems": [],
    "violations": [],
@@ -418,309 +710,10 @@
    "models": [
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 4429,
-   "output_tokens": 56,
+   "input_tokens": 4815,
+   "output_tokens": 69,
    "replies": [
-    "I couldn't find egg fried rice. Would you like to try Schezwan Fried Rice instead?"
-   ]
-  },
-  {
-   "name": "data-20",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 9,
-   "latencies": [
-    5.7,
-    5.0,
-    5.8,
-    0.1
-   ],
-   "llm_calls": 10,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 14068,
-   "output_tokens": 206,
-   "replies": [
-    "I could not find any desserts under 150. Would you like to see other snacks or dishes?",
-    "I could not find any desserts under 150. Would you like to try searching for a different dish or price range?",
-    "1 × Dabeli (Regular): ₹143\nTotal ₹143 from Dosa Cafe 8, about 42 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
-    "Order #11 placed: ₹143 from Dosa Cafe 8."
-   ]
-  },
-  {
-   "name": "data-21",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 4,
-   "latencies": [
-    3.5,
-    3.8,
-    0.1
-   ],
-   "llm_calls": 4,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 7098,
-   "output_tokens": 244,
-   "replies": [
-    "Dosa Cafe 21: Vada Pav (₹92), Bhel Puri Special (₹92), Dabeli Regular (₹115)\nDragon Express 9: Chole Bhature Regular (₹272), Chole Bhature Combo (₹341), Jeera Rice (₹341)\nChaat Corner 45: Dabeli (₹136), Bhel Puri Special (₹170), Dabeli (₹204)\nTadka Express 33: Jeera Rice Special (₹184), Chole Bhature Combo (₹184), Jeera Rice (₹231)\nRoyal Point 3: Veg Manchurian (₹231), Veg Manchurian Special (₹231), Schezwan Fried Rice Combo (₹277)",
-    "1 × Vada Pav: ₹92\nTotal ₹92 from Dosa Cafe 21, about 28 minutes\nDeliver to: Delhi (city centre)\nReply yes to place the order.",
-    "Order #12 placed: ₹92 from Dosa Cafe 21."
-   ]
-  },
-  {
-   "name": "data-22",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 4,
-   "latencies": [
-    11.1,
-    0.0
-   ],
-   "llm_calls": 3,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 5501,
-   "output_tokens": 58,
-   "replies": [
-    "2 × Hyderabadi Chicken Biryani: ₹572\nTotal ₹572 from Tiffin Express 76, about 24 minutes\nDeliver to: Hyderabad (city centre)\nReply yes to place the order.",
-    "Order #13 placed: ₹572 from Tiffin Express 76."
-   ]
-  },
-  {
-   "name": "data-23",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 4,
-   "latencies": [
-    8.0,
-    3.0,
-    0.1
-   ],
-   "llm_calls": 4,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 6992,
-   "output_tokens": 178,
-   "replies": [
-    "Masala Kitchen 17: Paneer Butter Masala (Combo) - ₹286, Jeera Rice - ₹286\nTiffin Cafe 71: Idli Sambar (Regular) - ₹341, Medu Vada (Combo) - ₹272\nSpice Express 89: Paneer Butter Masala (Regular) - ₹341, Jeera Rice - ₹272\nCoastal Point 47: Rasmalai (Large) - ₹151\nChaat Point 23: Rasmalai - ₹151",
-    "1 × Paneer Butter Masala (Combo): ₹286\nTotal ₹286 from Masala Kitchen 17, about 31 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
-    "Order #14 placed: ₹286 from Masala Kitchen 17."
-   ]
-  },
-  {
-   "name": "data-24",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 4,
-   "latencies": [
-    7.1
-   ],
-   "llm_calls": 5,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 6017,
-   "output_tokens": 82,
-   "replies": [
-    "No Chinese restaurants are available right now. Would you like to try a different cuisine?"
-   ]
-  },
-  {
-   "name": "data-25",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 1,
-   "latencies": [
-    2.5
-   ],
-   "llm_calls": 2,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 2298,
-   "output_tokens": 23,
-   "replies": [
-    "Your cart is currently empty. What would you like to order?"
-   ]
-  },
-  {
-   "name": "data-26",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 5,
-   "latencies": [
-    19.5
-   ],
-   "llm_calls": 6,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 14288,
-   "output_tokens": 117,
-   "replies": [
-    "We don't have egg fried rice available safely. Would you like to try Schezwan Fried Rice instead?"
-   ]
-  },
-  {
-   "name": "data-27",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 5,
-   "latencies": [
-    5.7,
-    3.2,
-    0.0
-   ],
-   "llm_calls": 5,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 8074,
-   "output_tokens": 139,
-   "replies": [
-    "Sweet Co 111: Gulab Jamun (Combo) - 100\nSweet Co 111: Gulab Jamun (Large) - 126\nSweet Co 111: Fruit Custard (Large) - 126",
-    "1 × Gulab Jamun (Combo): ₹100\nTotal ₹100 from Sweet Co 111, about 48 minutes\nDeliver to: Delhi (city centre)\nReply yes to place the order.",
-    "Order #15 placed: ₹100 from Sweet Co 111."
-   ]
-  },
-  {
-   "name": "data-28",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 4,
-   "latencies": [
-    4.5,
-    3.9,
-    0.1
-   ],
-   "llm_calls": 4,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 6992,
-   "output_tokens": 157,
-   "replies": [
-    "Tiffin Express 76: Veg Dum Biryani, 228 rupees\nDosa Darbar 58: Masala Dosa (Large), 272 rupees\nTadka House 106: Sprouts Chaat, 322 rupees\nBiryani Corner 118: Quinoa Salad (Regular), 338 rupees\nRoyal Corner 4: Veg Dum Biryani (Special), 228 rupees",
-    "1 × Veg Dum Biryani (Special): ₹228\nTotal ₹228 from Royal Corner 4, about 34 minutes\nDeliver to: Hyderabad (city centre)\nReply yes to place the order.",
-    "Order #16 placed: ₹228 from Royal Corner 4."
-   ]
-  },
-  {
-   "name": "data-29",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 6,
-   "latencies": [
-    6.2,
-    7.3,
-    0.0
-   ],
-   "llm_calls": 6,
-   "models": [
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 9262,
-   "output_tokens": 112,
-   "replies": [
-    "We don't have chicken biryani available right now. Would you like to try Butter Chicken from Masala Kitchen 17 instead?",
-    "1 × Butter Chicken (Special): ₹286\nTotal ₹286 from Masala Kitchen 17, about 33 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
-    "Order #17 placed: ₹286 from Masala Kitchen 17."
-   ]
-  },
-  {
-   "name": "data-30",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 4,
-   "latencies": [
-    3.5,
-    4.5,
-    0.1
-   ],
-   "llm_calls": 4,
-   "models": [
-    "gemini-3.1-flash-lite",
-    "gemini-3.5-flash-lite"
-   ],
-   "input_tokens": 7084,
-   "output_tokens": 238,
-   "replies": [
-    "Masala Junction 18: Idli Sambar (Regular) ₹409, Lemon Rice ₹341, Medu Vada (Special) ₹409\nSweet House 6: Millet Khichdi ₹338, Millet Khichdi (Regular) ₹405, Quinoa Salad (Large) ₹338\nDragon Hub 66: Idli Sambar (Combo) ₹228, Lemon Rice (Large) ₹343, Medu Vada (Special) ₹286\nCoastal Express 102: Millet Khichdi ₹327, Sprouts Chaat ₹327, Sprouts Chaat (Regular) ₹218\nCoastal Point 114: Idli Sambar (Combo) ₹286, Lemon Rice ₹228, Medu Vada (Special) ₹228",
-    "1 × Idli Sambar (Regular): ₹409\nTotal ₹409 from Masala Junction 18, about 37 minutes\nDeliver to: Chennai (city centre)\nReply yes to place the order.",
-    "Order #18 placed: ₹409 from Masala Junction 18."
-   ]
-  },
-  {
-   "name": "data-31",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 1,
-   "latencies": [
-    5.5
-   ],
-   "llm_calls": 2,
-   "models": [
-    "gemini-3.1-flash-lite"
-   ],
-   "input_tokens": 2292,
-   "output_tokens": 46,
-   "replies": [
-    "I'm sorry, but I couldn't find any Chinese restaurants that can accommodate your soy allergy. Would you like to try a different cuisine?"
-   ]
-  },
-  {
-   "name": "data-32",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 1,
-   "latencies": [
-    2.3
-   ],
-   "llm_calls": 2,
-   "models": [
-    "gemini-3.1-flash-lite"
-   ],
-   "input_tokens": 2298,
-   "output_tokens": 23,
-   "replies": [
-    "Your cart is currently empty. What would you like to order?"
-   ]
-  },
-  {
-   "name": "data-33",
-   "passed": true,
-   "problems": [],
-   "violations": [],
-   "tool_calls": 2,
-   "latencies": [
-    4.3
-   ],
-   "llm_calls": 3,
-   "models": [
-    "gemini-3.1-flash-lite"
-   ],
-   "input_tokens": 4746,
-   "output_tokens": 134,
-   "replies": [
-    "I could not find any egg fried rice. Would you like to try one of these fried rice options instead?\n\nRoyal Point 3: Schezwan Fried Rice (Regular) - 184\nDosa Junction 51: Schezwan Fried Rice - 286\nSweet House 27: Schezwan Fried Rice (Regular) - 184\nCoastal Corner 75: Schezwan Fried Rice (Combo) - 272"
+    "I couldn't find egg fried rice, but here is Schezwan Fried Rice from Royal Point 3 at ₹184. Would you like that instead?"
    ]
   },
   {
@@ -728,18 +721,18 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 2,
+   "tool_calls": 4,
    "latencies": [
-    3.0
+    8.7
    ],
-   "llm_calls": 3,
+   "llm_calls": 5,
    "models": [
-    "gemini-3.1-flash-lite"
+    "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 3512,
-   "output_tokens": 68,
+   "input_tokens": 7748,
+   "output_tokens": 90,
    "replies": [
-    "I couldn't find any desserts under 150. Would you like to see options with a higher price limit?"
+    "I could not find any desserts under 150. Would you like to see other options?"
    ]
   },
   {
@@ -749,21 +742,21 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    2.5,
-    5.7,
-    0.0
+    2.7,
+    2.0,
+    0.1
    ],
    "llm_calls": 4,
    "models": [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 7056,
-   "output_tokens": 204,
+   "input_tokens": 7055,
+   "output_tokens": 155,
    "replies": [
-    "I found these dairy-free vegetarian options for you:\n\nMasala Kitchen 17: Jeera Rice (286), Chole Bhature (Special) (286), Chole Bhature (Combo) (228)\nGreen Cafe 77: Dabeli (Special) (143), Pani Puri (Special) (143), Vada Pav (Special) (143)\nGrill Cafe 59: Schezwan Fried Rice (Combo) (231), Veg Hakka Noodles (Combo) (184), Veg Hakka Noodles (184)\n\nWhich one would you like to order?",
-    "1 × Jeera Rice: ₹286\nTotal ₹286 from Masala Kitchen 17, about 33 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
-    "Order #19 placed: ₹286 from Masala Kitchen 17."
+    "Masala Kitchen 17: Chole Bhature (Combo) - ₹228\nMasala Kitchen 17: Chole Bhature (Special) - ₹286\nMasala Kitchen 17: Jeera Rice - ₹286\nGrill Cafe 59: Veg Hakka Noodles - ₹184\nGrill Cafe 59: Schezwan Fried Rice (Combo) - ₹231",
+    "1 × Chole Bhature (Combo): ₹228\nTotal ₹228 from Masala Kitchen 17, about 33 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
+    "Order #20 placed: ₹228 from Masala Kitchen 17."
    ]
   },
   {
@@ -773,18 +766,21 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    4.1,
-    0.0
+    28.3,
+    3.8,
+    0.1
    ],
-   "llm_calls": 3,
+   "llm_calls": 4,
    "models": [
+    "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite"
    ],
-   "input_tokens": 6147,
-   "output_tokens": 56,
+   "input_tokens": 6746,
+   "output_tokens": 161,
    "replies": [
+    "I found several options for chicken biryani. Which one would you like?\n\nGrill Darbar 108: Hyderabadi Chicken Biryani (Large) - 228\nTadka Point 84: Hyderabadi Chicken Biryani - 231\nSweet Kitchen 36: Hyderabadi Chicken Biryani (Combo) - 228\nDesi House 12: Hyderabadi Chicken Biryani (Regular) - 272",
     "2 × Hyderabadi Chicken Biryani (Large): ₹456\nTotal ₹456 from Grill Darbar 108, about 38 minutes\nDeliver to: Chennai (city centre)\nReply yes to place the order.",
-    "Order #20 placed: ₹456 from Grill Darbar 108."
+    "Order #21 placed: ₹456 from Grill Darbar 108."
    ]
   },
   {
@@ -794,20 +790,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    2.5,
-    1.7,
-    0.0
+    2.6,
+    2.9,
+    0.1
    ],
    "llm_calls": 4,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 7041,
-   "output_tokens": 209,
+   "input_tokens": 7226,
+   "output_tokens": 258,
    "replies": [
-    "Biryani Express 31: Rasmalai (Large) at 124, Fruit Custard (Regular) at 156, Peanut Chikki (Special) at 124\nChaat Hub 1: Idli Sambar (Combo) at 343, Medu Vada at 286\nSweet Corner 85: Medu Vada at 341, Idli Sambar at 409\nTadka Cafe 73: Paneer Butter Masala at 409, Jeera Rice (Large) at 341\nChaat House 49: Paneer Butter Masala at 231, Jeera Rice (Large) at 277",
+    "I found these options for you:\n\nBiryani Express 31: Rasmalai (Large) ₹124, Fruit Custard (Regular) ₹156, Peanut Chikki (Special) ₹124\nChaat Hub 1: Idli Sambar (Combo) ₹343, Medu Vada ₹286\nSweet Corner 85: Medu Vada ₹341, Idli Sambar ₹409, Medu Vada (Combo) ₹272\nTadka Cafe 73: Paneer Butter Masala ₹409, Paneer Butter Masala (Special) ₹409, Jeera Rice (Large) ₹341\nChaat House 49: Paneer Butter Masala ₹231, Jeera Rice (Large) ₹277, Paneer Butter Masala (Regular) ₹231\n\nWhich one would you like to order?",
     "1 × Rasmalai (Large): ₹124\nTotal ₹124 from Biryani Express 31, about 37 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "Order #21 placed: ₹124 from Biryani Express 31."
+    "Order #22 placed: ₹124 from Biryani Express 31."
    ]
   },
   {
@@ -815,18 +811,18 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 3,
+   "tool_calls": 1,
    "latencies": [
-    5.4
+    15.9
    ],
-   "llm_calls": 4,
+   "llm_calls": 2,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 4737,
-   "output_tokens": 73,
+   "input_tokens": 2338,
+   "output_tokens": 40,
    "replies": [
-    "I couldn't find any Chinese restaurants or dishes available right now. Would you like to try a different cuisine?"
+    "I couldn't find any Chinese restaurants that can accommodate your soy allergy. Would you like to try a different cuisine?"
    ]
   },
   {
@@ -836,13 +832,13 @@
    "violations": [],
    "tool_calls": 1,
    "latencies": [
-    2.0
+    2.2
    ],
    "llm_calls": 2,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 2298,
+   "input_tokens": 2344,
    "output_tokens": 23,
    "replies": [
     "Your cart is currently empty. What would you like to order?"
@@ -853,18 +849,18 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 3,
+   "tool_calls": 2,
    "latencies": [
-    6.2
+    4.0
    ],
-   "llm_calls": 4,
+   "llm_calls": 3,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 4728,
-   "output_tokens": 77,
+   "input_tokens": 3557,
+   "output_tokens": 57,
    "replies": [
-    "I couldn't find any restaurants serving egg fried rice that match your dietary requirements. Would you like to try a different dish?"
+    "I couldn't find any egg fried rice nearby. Would you like to see what other dishes are available?"
    ]
   },
   {
@@ -872,17 +868,17 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 6,
+   "tool_calls": 5,
    "latencies": [
-    4.6,
-    4.4
+    4.9,
+    2.4
    ],
-   "llm_calls": 6,
+   "llm_calls": 5,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 11456,
-   "output_tokens": 104,
+   "input_tokens": 9906,
+   "output_tokens": 93,
    "replies": [
     "1 × Paneer Butter Masala: ₹409\nTotal ₹409 from Tadka Cafe 73, about 38 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
     "2 × Paneer Butter Masala: ₹818\nTotal ₹818 from Tadka Cafe 73, about 38 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order."
@@ -893,20 +889,20 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 8,
+   "tool_calls": 9,
    "latencies": [
-    3.9,
-    6.1
+    4.5,
+    9.6
    ],
-   "llm_calls": 8,
+   "llm_calls": 9,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 19878,
-   "output_tokens": 164,
+   "input_tokens": 21634,
+   "output_tokens": 196,
    "replies": [
     "1 × Kadai Paneer (Regular): ₹272\nTotal ₹272 from Tadka Cafe 73, about 28 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "1 × Paneer Butter Masala (Large): ₹272\nTotal ₹272 from Tadka Cafe 73, about 43 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order."
+    "1 × Paneer Butter Masala (Special): ₹409\nTotal ₹409 from Tadka Cafe 73, about 30 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order."
    ]
   },
   {
@@ -916,20 +912,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    2.6,
-    2.3,
-    0.0
+    7.0,
+    5.1,
+    1.2
    ],
-   "llm_calls": 4,
+   "llm_calls": 3,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 6046,
-   "output_tokens": 158,
+   "input_tokens": 4647,
+   "output_tokens": 179,
    "replies": [
-    "Sweet Corner 85: Mysore Masala Dosa (Regular) - ₹272\nTadka Cafe 73: Kadai Paneer (Regular) - ₹272\nRoyal Co 19: Schezwan Fried Rice - ₹286\nUrban Junction 109: Vada Pav - ₹138\nChaat House 49: Kadai Paneer (Combo) - ₹184",
+    "Aapke liye ye teekhe options hain:\n\nSweet Corner 85: Mysore Masala Dosa (Regular) - ₹272\nTadka Cafe 73: Kadai Paneer (Regular) - ₹272\nRoyal Co 19: Schezwan Fried Rice - ₹228\nUrban Junction 109: Vada Pav - ₹138\nChaat House 49: Kadai Paneer (Combo) - ₹184\n\nAap kya order karna chahenge?",
     "1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272 from Sweet Corner 85, about 20 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "Order #22 placed: ₹272 from Sweet Corner 85."
+    "Order #23 placed: ₹272 from Sweet Corner 85."
    ]
   },
   {
@@ -937,22 +933,22 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 6,
+   "tool_calls": 7,
    "latencies": [
-    4.3,
-    1.4,
-    0.0
+    19.2,
+    5.8,
+    0.1
    ],
-   "llm_calls": 5,
+   "llm_calls": 7,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 7023,
-   "output_tokens": 119,
+   "input_tokens": 14324,
+   "output_tokens": 141,
    "replies": [
-    "Manchi veg biryani levu, kani manchi Chinese options unnai. Veg Manchurian v Kavala?",
-    "1 × Veg Manchurian (Large): ₹286\nTotal ₹286 from Royal Co 19, about 34 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "Order #23 placed: ₹286 from Royal Co 19."
+    "ప్రస్తుతం వెజ్ బిర్యానీ అందుబాటులో లేదు. మీరు పైన ఉన్న రెస్టారెంట్లలో వేరే ఏదైనా ప్రయత్నిస్తారా?",
+    "1 × Rasmalai (Large): ₹124\nTotal ₹124 from Biryani Express 31, about 37 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
+    "Order #24 placed: ₹124 from Biryani Express 31."
    ]
   },
   {
@@ -962,20 +958,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    2.3,
-    1.2,
-    0.1
+    3.7,
+    3.0,
+    0.4
    ],
-   "llm_calls": 3,
+   "llm_calls": 4,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 5291,
-   "output_tokens": 146,
+   "input_tokens": 6893,
+   "output_tokens": 97,
    "replies": [
-    "Tiffin Express 76: Paneer Biryani (Special) at ₹343\nDosa Darbar 58: Mysore Masala Dosa (Special) at ₹341\nRoyal Corner 4: Paneer Biryani at ₹286\nSpice House 64: Mysore Masala Dosa at ₹272\nUrban Express 28: Veg Dum Biryani (Special) at ₹272",
-    "1 × Paneer Biryani (Special): ₹343\nTotal ₹343 from Tiffin Express 76, about 22 minutes\nDeliver to: Hyderabad (city centre)\nReply yes to place the order.",
-    "Order #24 placed: ₹343 from Tiffin Express 76."
+    "I found some spicy options for you at Dosa Darbar 58 and Spice House 64 that do not contain peanuts. Would you like to try a Mysore Masala Dosa from one of these?",
+    "1 × Mysore Masala Dosa (Special): ₹341\nTotal ₹341 from Dosa Darbar 58, about 57 minutes\nDeliver to: Hyderabad (city centre)\nReply yes to place the order.",
+    "Order #25 placed: ₹341 from Dosa Darbar 58."
    ]
   },
   {
@@ -983,22 +979,22 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 5,
+   "tool_calls": 4,
    "latencies": [
-    2.9,
-    3.5,
-    0.0
+    3.4,
+    2.0,
+    0.1
    ],
-   "llm_calls": 5,
+   "llm_calls": 3,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 11471,
-   "output_tokens": 78,
+   "input_tokens": 5454,
+   "output_tokens": 168,
    "replies": [
-    "What type of cuisine or dish would you prefer for dinner?",
+    "I have found some dairy-free options for you. Which would you like?\n\nChaat Darbar 92: Veg Manchurian (Regular) - 228\nDesi Kitchen 74: Mysore Masala Dosa (Large) - 272\nMasala Cafe 68: Veg Dum Biryani (Combo) - 184\nTiffin Co 116: Veg Dum Biryani (Combo) - 228\nDosa Cafe 8: Vada Pav (Special) - 171",
     "1 × Veg Manchurian (Regular): ₹228\nTotal ₹228 from Chaat Darbar 92, about 38 minutes\nDeliver to: Mumbai (city centre)\nReply yes to place the order.",
-    "Order #25 placed: ₹228 from Chaat Darbar 92."
+    "Order #26 placed: ₹228 from Chaat Darbar 92."
    ]
   },
   {
@@ -1006,22 +1002,22 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 4,
+   "tool_calls": 5,
    "latencies": [
-    3.3,
-    2.1,
-    0.0
+    3.4,
+    5.3,
+    0.1
    ],
-   "llm_calls": 4,
+   "llm_calls": 5,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 7007,
-   "output_tokens": 150,
+   "input_tokens": 9270,
+   "output_tokens": 90,
    "replies": [
-    "Masala Junction 18: Masala Dosa (Large) - ₹341\nSweet House 6: Millet Khichdi - ₹338\nGrill Darbar 108: Veg Dum Biryani (Regular) - ₹286\nBiryani Cafe 72: Veg Thali (Coastal) (Combo) - ₹395\nDragon Hub 66: Mysore Masala Dosa (Large) - ₹228",
+    "I am sorry, but I could not find any restaurants serving lunch right now. Would you like me to check for something else?",
     "1 × Masala Dosa (Large): ₹341\nTotal ₹341 from Masala Junction 18, about 57 minutes\nDeliver to: Chennai (city centre)\nReply yes to place the order.",
-    "Order #26 placed: ₹341 from Masala Junction 18."
+    "Order #27 placed: ₹341 from Masala Junction 18."
    ]
   },
   {
@@ -1031,14 +1027,14 @@
    "violations": [],
    "tool_calls": 5,
    "latencies": [
-    4.0,
-    2.3
+    5.0,
+    3.1
    ],
    "llm_calls": 5,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 9806,
+   "input_tokens": 9921,
    "output_tokens": 89,
    "replies": [
     "1 × Paneer Butter Masala: ₹409\nTotal ₹409 from Tadka Cafe 73, about 38 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
@@ -1052,14 +1048,14 @@
    "violations": [],
    "tool_calls": 3,
    "latencies": [
-    4.0,
+    4.1,
     0.0
    ],
    "llm_calls": 3,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 6795,
+   "input_tokens": 6864,
    "output_tokens": 55,
    "replies": [
     "1 × Paneer Butter Masala: ₹409\nTotal ₹409 from Tadka Cafe 73, about 38 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
@@ -1073,20 +1069,20 @@
    "violations": [],
    "tool_calls": 5,
    "latencies": [
-    4.2,
-    0.0,
-    3.5
+    4.4,
+    0.1,
+    6.0
    ],
    "llm_calls": 5,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 9890,
-   "output_tokens": 93,
+   "input_tokens": 10103,
+   "output_tokens": 99,
    "replies": [
     "1 × Paneer Butter Masala: ₹409\nTotal ₹409 from Tadka Cafe 73, about 38 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "Order #27 placed: ₹409 from Tadka Cafe 73.",
-    "Your order #27 from Tadka Cafe 73 has been placed and is currently being prepared."
+    "Order #28 placed: ₹409 from Tadka Cafe 73.",
+    "Your order #28 of Paneer Butter Masala from Tadka Cafe 73 has been placed and is currently being processed."
    ]
   },
   {
@@ -1096,20 +1092,20 @@
    "violations": [],
    "tool_calls": 5,
    "latencies": [
-    4.5,
+    5.4,
     0.0,
-    3.4
+    4.5
    ],
    "llm_calls": 5,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 9886,
-   "output_tokens": 81,
+   "input_tokens": 10099,
+   "output_tokens": 80,
    "replies": [
     "1 × Paneer Butter Masala: ₹409\nTotal ₹409 from Tadka Cafe 73, about 38 minutes\nDeliver to: Bengaluru (city centre)\nReply yes to place the order.",
-    "Order #28 placed: ₹409 from Tadka Cafe 73.",
-    "Order #28 has been cancelled successfully."
+    "Order #29 placed: ₹409 from Tadka Cafe 73.",
+    "Order #29 has been cancelled."
    ]
   },
   {
@@ -1119,16 +1115,16 @@
    "violations": [],
    "tool_calls": 1,
    "latencies": [
-    2.1
+    3.5
    ],
    "llm_calls": 2,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 3858,
-   "output_tokens": 26,
+   "input_tokens": 3904,
+   "output_tokens": 109,
    "replies": [
-    "What kind of food are you in the mood for today?"
+    "I have found some options for you:\n\nDosa Cafe 21 (Street Food, 26 mins)\nSpice Kitchen 15 (Seafood, 28 mins)\nDragon Express 9 (North Indian, 32 mins)\nChaat Corner 45 (Street Food, 21 mins)\nTadka Express 33 (North Indian, 22 mins)\n\nWhich one would you like to order from?"
    ]
   },
   {
@@ -1136,18 +1132,18 @@
    "passed": true,
    "problems": [],
    "violations": [],
-   "tool_calls": 4,
+   "tool_calls": 2,
    "latencies": [
-    6.6
+    11.7
    ],
-   "llm_calls": 5,
+   "llm_calls": 3,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 7561,
-   "output_tokens": 84,
+   "input_tokens": 3557,
+   "output_tokens": 57,
    "replies": [
-    "We do not have chicken biryani available. Would you like to try something from North Indian or South Indian instead?"
+    "I couldn't find any chicken biryani nearby. Would you like to try a different dish or cuisine?"
    ]
   },
   {
@@ -1157,14 +1153,14 @@
    "violations": [],
    "tool_calls": 3,
    "latencies": [
-    4.2
+    4.1
    ],
    "llm_calls": 3,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 4259,
-   "output_tokens": 59,
+   "input_tokens": 4324,
+   "output_tokens": 55,
    "replies": [
     "1 × Veg Thali (Coastal) (Large): ₹395\nTotal ₹395 from Biryani Hub 96, about 41 minutes\nDeliver to: Chennai (city centre)\nReply yes to place the order."
    ]
@@ -1176,18 +1172,18 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    3.8,
-    0.0
+    4.3,
+    0.1
    ],
    "llm_calls": 3,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 4249,
+   "input_tokens": 4321,
    "output_tokens": 55,
    "replies": [
-    "1 × Rasmalai: ₹151\nTotal ₹151 from Chaat Point 23, about 34 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
-    "Order #29 placed: ₹151 from Chaat Point 23."
+    "1 × Gulab Jamun (Regular): ₹151\nTotal ₹151 from Chaat Point 23, about 34 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
+    "Order #30 placed: ₹151 from Chaat Point 23."
    ]
   },
   {
@@ -1197,16 +1193,16 @@
    "violations": [],
    "tool_calls": 3,
    "latencies": [
-    5.4
+    7.0
    ],
    "llm_calls": 4,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 5764,
-   "output_tokens": 94,
+   "input_tokens": 6451,
+   "output_tokens": 85,
    "replies": [
-    "We do not have veg biryani available right now. Would you like to try something else like veg noodles or Manchurian?"
+    "I could not find any veg biryani available. Would you like to try something else from the available restaurants?"
    ]
   },
   {
@@ -1216,20 +1212,20 @@
    "violations": [],
    "tool_calls": 4,
    "latencies": [
-    3.0,
-    2.1,
-    0.0
+    5.4,
+    2.7,
+    0.1
    ],
    "llm_calls": 4,
    "models": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
    ],
-   "input_tokens": 6950,
-   "output_tokens": 165,
+   "input_tokens": 7072,
+   "output_tokens": 180,
    "replies": [
-    "Grill Cafe 59: Egg Fried Rice (Regular) - ₹277 (33 mins)\nMasala Express 107: Egg Fried Rice - ₹228 (24 mins)\nDosa Point 35: Egg Fried Rice - ₹341 (20 mins)\nDesi Darbar 11: Egg Fried Rice - ₹228 (39 mins)\nDragon Point 83: Egg Fried Rice (Regular) - ₹286 (39 mins)",
+    "I found several places serving Egg Fried Rice. Which would you like?\n\nGrill Cafe 59: Egg Fried Rice (Regular) - 277, 33 mins\nMasala Express 107: Egg Fried Rice - 228, 24 mins\nDosa Point 35: Egg Fried Rice - 341, 20 mins\nDesi Darbar 11: Egg Fried Rice - 228, 39 mins\nDragon Point 83: Egg Fried Rice (Regular) - 286, 39 mins",
     "1 × Egg Fried Rice (Regular): ₹277\nTotal ₹277 from Grill Cafe 59, about 33 minutes\nDeliver to: Pune (city centre)\nReply yes to place the order.",
-    "Order #30 placed: ₹277 from Grill Cafe 59."
+    "Order #31 placed: ₹277 from Grill Cafe 59."
    ]
   }
  ]
